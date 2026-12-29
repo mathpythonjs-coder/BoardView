@@ -202,6 +202,10 @@ body.dark .tag.ok{background:#173a28;color:#7be0a8}body.dark .tag.bad{background
 body.dark .sqn,body.dark .hp{background:#2b3036;color:var(--ink)}body.dark .mcard td{border-top-color:#2b3036}
 body.dark .msg.a{background:var(--card);color:var(--ink)}
 body.dark .bchip,body.dark .seg button[aria-pressed=true],body.dark .btn,body.dark .ib{color:var(--ink)}body.dark .seg button[aria-pressed=true]{background:#2b3036}body.dark .bchip span{color:var(--ink)}body.dark .rec{background:#2a2112;border-color:#6b5420;color:#f1dfae}body.dark .msg.u{background:#18283a;color:#dbe9f5}
+
+.sqh[data-mk]{cursor:pointer;border-radius:8px;margin:-4px;padding:4px}.sqh[data-mk]:hover{background:rgba(31,127,184,.08)}
+.sq li.act{border-color:#0a9d58!important;box-shadow:0 0 0 2px rgba(10,157,88,.25)}
+.sqhint{font-size:12px;color:var(--mute);margin:4px 0 0}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -848,12 +852,19 @@ function draw2d(){need=false;quick=false;const W=cv.width,H=cv.height;g2.setTran
 function drawQuick(){if(!snapM){draw2d();return}const W=cv.width,H=cv.height;g2.setTransform(1,0,0,1,0,0);g2.fillStyle=C2.bg;g2.fillRect(0,0,W,H);
  const t=mat().multiply(snapM.inverse());g2.setTransform(t);g2.imageSmoothingEnabled=true;g2.drawImage(snap,0,0);go.setTransform(1,0,0,1,0,0);go.clearRect(0,0,ov.width,ov.height);
  $('st-z').textContent='Zoom: '+Math.round(V.s/fitS*100)+'%'}
-function drawOv(){ovNeed=false;go.setTransform(1,0,0,1,0,0);go.clearRect(0,0,ov.width,ov.height);if(!B||hoverPin<0||quick)return;const sd=B.P.side[hoverPin];if(!LAY.show.includes(sd))return;
+let marks=[];
+function drawMarks(){if(!marks.length)return;go.setTransform(dpr,0,0,dpr,0,0);go.font='600 11px ui-monospace,monospace';go.textBaseline='middle';
+ marks.forEach(m=>{const c=B.comps[m.ci];if(!c||!LAY.show.includes(c.side))return;const r90=((c.rot||0)%180+180)%180===90;const w=(r90?c.lh:c.lw)||20,h=(r90?c.lw:c.lh)||20;
+  const pts=[[c.cx-w/2,c.cy-h/2],[c.cx+w/2,c.cy-h/2],[c.cx+w/2,c.cy+h/2],[c.cx-w/2,c.cy+h/2]].map(([x,y])=>toScreen(Lx(x,c.side),Ly(y)));
+  let x0=Math.min(...pts.map(p=>p[0]))-5,x1=Math.max(...pts.map(p=>p[0]))+5,y0=Math.min(...pts.map(p=>p[1]))-5,y1=Math.max(...pts.map(p=>p[1]))+5;if(x1-x0<16){const cx=(x0+x1)/2;x0=cx-8;x1=cx+8}if(y1-y0<16){const cy=(y0+y1)/2;y0=cy-8;y1=cy+8}
+  const col=m.k==='g'?'#f08c00':'#0a9d58';go.lineWidth=2.5;go.strokeStyle=col;go.setLineDash(m.k==='g'?[5,3]:[]);go.strokeRect(x0,y0,x1-x0,y1-y0);go.setLineDash([]);
+  const t=(m.k==='g'?'GERA · ':'MEDIR · ')+c.name;const tw=go.measureText(t).width+10;go.fillStyle=col;go.fillRect(x0,y0-18,tw,16);go.fillStyle='#fff';go.fillText(t,x0+5,y0-10)})}
+function drawOv(){ovNeed=false;go.setTransform(1,0,0,1,0,0);go.clearRect(0,0,ov.width,ov.height);if(!B||quick)return;try{drawMarks()}catch(e){}if(hoverPin<0)return;go.setTransform(1,0,0,1,0,0);const sd=B.P.side[hoverPin];if(!LAY.show.includes(sd))return;
  go.setTransform(mat());const p=new Path2D();padPath(p,hoverPin,sd,10/V.s/dpr*dpr);go.strokeStyle=C2.hov;go.lineWidth=1.8/(V.s*dpr);go.stroke(p)}
 function resize2d(){dpr=Math.min(devicePixelRatio||1,1.5);for(const c of[cv,ov]){c.width=Math.round(cv.clientWidth*dpr);c.height=Math.round(cv.clientHeight*dpr)}snapM=null;need=true}
 function center2d(x,y,sd,span){if(!B)return;if(!LAY.show.includes(sd)){V.sides='both';layout();syncSides()}const W=cv.clientWidth,H=cv.clientHeight,padR=$('drawer').hidden?0:Math.min(412,W*.5);
  if(span)V.s=Math.min(Math.max(Math.min(W-padR,H)/(span*2.2),.03),3);const lx=Lx(x,sd),ly=Ly(y);V.ox=(W-padR)/2;V.oy=H/2;const[sx,sy]=toScreen(lx,ly);V.ox+=(W-padR)/2-sx;V.oy+=H/2-sy;need=true;quick=false}
-function interact(){quick=true;lastI=performance.now()}
+function interact(){quick=true;lastI=performance.now();if(marks.length)ovNeed=true}
 /* interação 2D */
 const ptrs=new Map();let drag=null,pinch=null,moved=false,tipT=$('tip'),hovQ=null;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
@@ -935,7 +946,7 @@ function refresh(){need=true;selDirty=true;quick=false;recolor3();renderLegend()
 function focusPt(x,y,sd,span){if(mode==='2d')center2d(x,y,sd,span);else focus3(x,y,sd,Math.max(4,span*S*1.6))}
 function selectNet(n,focus=true){selNet=n;selComp=-1;railHi=null;refresh();card();if(focus&&n>=0){const ps=B.netPins[n];if(ps.length&&ps.length<500){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;ps.forEach(i=>{x0=Math.min(x0,B.P.x[i]);x1=Math.max(x1,B.P.x[i]);y0=Math.min(y0,B.P.y[i]);y1=Math.max(y1,B.P.y[i])});focusPt((x0+x1)/2,(y0+y1)/2,B.P.side[ps[0]],Math.max(x1-x0,y1-y0,300))}}}
 function selectComp(ci,focus=true){selComp=ci;selNet=-1;railHi=null;probePin=-1;refresh();card();if(focus){const c=B.comps[ci];focusPt(c.cx,c.cy,c.side,Math.max(c.lw,c.lh,120))}}
-function clearSel(){selNet=-1;selComp=-1;railHi=null;probePin=-1;refresh();$('card').hidden=true;$('mstat').textContent='';updLCD()}
+function clearSel(){if(marks.length){marks=[];ovNeed=true;document.querySelectorAll('.sq li.act').forEach(l=>l.classList.remove('act'))}selNet=-1;selComp=-1;railHi=null;probePin=-1;refresh();$('card').hidden=true;$('mstat').textContent='';updLCD()}
 function compsOfNet(n){const m=new Map();B.netPins[n].forEach(i=>{const c=B.P.comp[i];m.set(c,(m.get(c)||[]).concat(B.P.name[i]))});return m}
 function card(){const cd=$('card');if(selNet<0&&selComp<0&&probePin<0){cd.hidden=true;return}cd.hidden=false;cd.classList.remove('min');
  if(selComp>=0){const c=B.comps[selComp];$('cA').textContent=c.side?'INFERIOR':'SUPERIOR';$('cB').textContent=c.name;$('cTags').innerHTML=[c.dev,c.shape,(c.p1-c.p0)+' pinos'].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
@@ -1030,7 +1041,7 @@ $('cAg').onclick=()=>{openD('ai');const t=probePin>=0?`${B.comps[B.P.comp[probeP
 const TABS={sq:['t-sq','p-sq'],job:['t-job','p-job'],dmm:['t-dmm','p-dmm'],ai:['t-ai','p-ai'],st:['t-st','p-st'],nb:['t-nb','p-nb'],ln:['t-ln','p-ln']};
 let lastTab='dmm';function openD(k){lastTab=k;$('pBtn').setAttribute('aria-pressed','true');const d=$('drawer'),was=d.hidden;d.hidden=false;stage.classList.add('drawer-open');for(const t in TABS){$(TABS[t][0]).setAttribute('aria-selected',t===k);$(TABS[t][1]).hidden=t!==k}if(was&&mode==='2d'){V.ox-=Math.min(206,cv.clientWidth*.25);need=true}}
 for(const t in TABS)$(TABS[t][0]).onclick=()=>{openD(t);if(t==='sq')renderSeq()};
-$('seqBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('seqBox').addEventListener('click',e=>{const h=e.target.closest('.sqh[data-mk]');if(h&&!e.target.closest('button')){markStep(h.dataset.mk);return}const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ci!==undefined){goComp(+b.dataset.ci);return}
  if(b.dataset.n!==undefined&&typeof selectNet==='function'){selectNet(+b.dataset.n);return}
  if(b.dataset.ok){const i=$('seqBox').querySelector(`input[data-k="${b.dataset.ok}"]`);const v=parseFloat((i.value||'').replace(',','.'));seqSet(b.dataset.ok,isNaN(v)?'':v);return}
@@ -1082,18 +1093,30 @@ function renderSeq(){const box=$('seqBox');if(!box)return;if(!B){box.innerHTML='
  for(let i=0;i<S.length;i++){const st=S[i];if(st.net<0)continue;const s=seqStat(st,seqVals[st.k]);if(s&&s!=='ok'){stop=i;break}if(!s){next=i;break}}
  const chip=ci=>`<button class="sqc" data-ci="${ci}">${esc(B.comps[ci].name)}</button>`;
  const fmt=st=>`${String(st.v[0]).replace('.',',')}–${String(st.v[1]).replace('.',',')} V`;
- let html=`<p class="sub">Ordem em que as linhas ligam (${seqVendor()==='NV'?'NVIDIA':'AMD'}). Placa <b>ligada</b>, escala <b>V⎓</b>, preta no GND. Meça de cima para baixo e digite o valor: a próxima linha só sobe se a de cima estiver boa.</p>`;
+ let html=`<p class="sub">Ordem em que as linhas ligam (${seqVendor()==='NV'?'NVIDIA':'AMD'}). Placa <b>ligada</b>, escala <b>V⎓</b>, preta no GND. Meça de cima para baixo e digite o valor: a próxima linha só sobe se a de cima estiver boa.</p><p class="sqhint">Toque no nome da linha para marcar na placa: <b style="color:#0a9d58">verde = onde medir</b>, <b style="color:#f08c00">laranja = quem gera</b>.</p>`;
  if(stop>=0){const st=S[stop],s=seqStat(st,seqVals[st.k]);const ins=new Set();st.gens.forEach(ci=>{const c=B.comps[ci];for(let i=c.p0;i<c.p1;i++){const n=B.P.net[i];if(n<0)continue;const nm=B.nets[n];if(n!==st.net&&B.rail[n]!=='SIG'&&B.rail[n]!=='GND'&&!st.m(nm))ins.add(nm)}});const ens=new Set();st.gens.forEach(ci=>{const c=B.comps[ci];for(let i=c.p0;i<c.p1;i++){const n=B.P.net[i];if(n>=0&&/_(EN|ENABLE|PG|PGOOD|POK|PWRGD|OE\w*)$/i.test(B.nets[n]))ens.add(B.nets[n])}});
   html+=`<div class="sqd ${s==='alta'?'bad':''}"><b>${s==='alta'?'⚠ '+st.nome+' está ALTA':'A sequência parou em '+st.nome}</b>${s==='alta'?`<p>Tensão acima do normal pode queimar a GPU/memória. Desligue e confira o gerador e o resistor de feedback antes de ligar de novo.</p>`:`<p>As linhas de cima estão boas, então o defeito está no circuito que gera <b>${esc(st.nome)}</b>.</p><ol>${st.gens.length?`<li>Gerador: ${st.gens.map(chip).join(' ')}</li>`:''}<li>Placa <b>desligada</b>: meça Ω/diodo da linha pro GND${st.pts[0]?' em '+chip(st.pts[0].ci):''}. Se der ≈0, é curto (capacitor/MOSFET).</li>${ins.size?`<li>Entrada do gerador chegando? ${[...ins].slice(0,3).map(esc).join(', ')}</li>`:''}${ens.size?`<li>Sinal de ligar (EN/PG): ${[...ens].slice(0,3).map(esc).join(', ')}</li>`:'<li>Confira o pino EN (habilitação) do gerador.</li>'}</ol>`}</div>`}
  else if(next<0&&S.some(st=>st.net>=0&&seqVals[st.k]!=null&&seqVals[st.k]!=='')){const bios=B.comps.map((c,ci)=>ci).filter(ci=>/BIOS/.test(compRole(ci).t)).slice(0,2);const xt=B.comps.map((c,ci)=>ci).filter(ci=>/Cristal/.test(compRole(ci).t)).slice(0,1);
   html+=`<div class="sqd okd"><b>Todas as linhas subiram ✓</b><p>Se mesmo assim não dá vídeo, as suspeitas passam a ser: BIOS ${bios.map(chip).join(' ')}, cristal ${xt.map(chip).join(' ')}, memória ou a GPU. Teste outra saída de vídeo e veja se o PC reconhece a placa.</p></div>`}
  html+='<ol class="sq">'+S.map((st,i)=>{const val=seqVals[st.k];const s=seqStat(st,val);const miss=st.net<0;const cls=miss?'miss':s?s:(i===next?'now':'');
-  return `<li class="${cls}"><div class="sqh"><span class="sqn">${i+1}</span><b>${esc(st.nome)}</b><span class="sqv">${fmt(st)}</span>${s==='ok'?'<span class="tag ok">OK</span>':s==='zero'?'<span class="tag bad">0 V</span>':s==='baixa'?'<span class="tag warn">baixa</span>':s==='alta'?'<span class="tag bad">alta</span>':i===next?'<span class="tag now">meça agora</span>':''}</div>
+  return `<li class="${cls}" data-k="${st.k}"><div class="sqh" data-mk="${st.k}" title="Mostrar na placa" role="button" tabindex="0"><span class="sqn">${i+1}</span><b>${esc(st.nome)}</b><span class="sqv">${fmt(st)}</span>${s==='ok'?'<span class="tag ok">OK</span>':s==='zero'?'<span class="tag bad">0 V</span>':s==='baixa'?'<span class="tag warn">baixa</span>':s==='alta'?'<span class="tag bad">alta</span>':i===next?'<span class="tag now">meça agora</span>':''}</div>
   ${miss?`<p class="sub">Não achei essa linha no boardview${st.opt?' (algumas placas não têm)':''}. Pode pular.</p>`:`<p class="sub">${esc(st.txt)} Rede: <button class="sqnet" data-n="${st.net}">${esc(B.nets[st.net])}</button></p>
   <div class="sqm">${st.pts.length?'Medir em: '+st.pts.map(p=>`<button class="sqc" data-ci="${p.ci}" data-pin="${p.pin}">${esc(B.comps[p.ci].name)}</button>`).join(' '):''}${st.gens.length?` · Gerado por: ${st.gens.map(chip).join(' ')}`:''}</div>
   <div class="sqi"><input inputmode="decimal" data-k="${st.k}" placeholder="quanto deu (V)" value="${val!=null?String(val).replace('.',','):''}"><button class="btn" data-ok="${st.k}">OK</button>${val!=null&&val!==''?`<button class="btn" data-clr="${st.k}">limpar</button>`:''}</div>`}</li>`}).join('')+'</ol>';
  html+=`<button class="btn" id="seqReset" style="margin-top:8px">Começar de novo</button><p class="sub" style="margin-top:6px">Valores típicos em repouso (sem carga). Ordem típica do fabricante: confira com uma placa boa quando puder.</p>`;
  box.innerHTML=html}
+function markStep(k){const S=seqBuild();const st=S.find(x=>x.k===k);if(!st||st.net<0)return;
+ const li=$('seqBox').querySelector(`li[data-k="${k}"]`);const on=li&&li.classList.contains('act');document.querySelectorAll('.sq li.act').forEach(l=>l.classList.remove('act'));
+ if(on){marks=[];ovNeed=true;clearSel();return}if(li)li.classList.add('act');
+ const all=[];B.netPins[st.net].forEach(i=>{const ci=B.P.comp[i];if(!all.includes(ci))all.push(ci)});
+ marks=st.pts.map(p=>({ci:p.ci,k:'m'})).concat(st.gens.map(ci=>({ci,k:'g'})));
+ selectNet(st.net,false);marks=st.pts.map(p=>({ci:p.ci,k:'m'})).concat(st.gens.map(ci=>({ci,k:'g'})));
+ const cs=marks.map(m=>B.comps[m.ci]);if(cs.length){const sides=[...new Set(cs.map(c=>c.side))];if(sides.length>1&&V.sides!=='both'){V.sides='both';layout();syncSides()}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;cs.forEach(c=>{const lx=Lx(c.cx,c.side),ly=Ly(c.cy);x0=Math.min(x0,lx);x1=Math.max(x1,lx);y0=Math.min(y0,ly);y1=Math.max(y1,ly)});
+  const narrow=!$('drawer').hidden&&$('drawer').getBoundingClientRect().width>cv.clientWidth*.6;if(narrow){$('drawer').hidden=true;$('backD').hidden=false;try{resize2d()}catch(e){}}
+  const W=cv.clientWidth,H=cv.clientHeight,padR=$('drawer').hidden?0:Math.min(412,W*.5);const span=Math.max(x1-x0,y1-y0,300);V.s=Math.min(Math.max(Math.min(W-padR,H-60)/(span*1.35),.03),3);
+  V.ox=0;V.oy=0;const[sx,sy]=toScreen((x0+x1)/2,(y0+y1)/2);V.ox=(W-padR)/2-sx;V.oy=H/2-sy;need=true;quick=false}ovNeed=true;$('card').hidden=true;
+ $('mstat').textContent=`${st.nome}: ${st.pts.length} pontos de medição (verde) e ${st.gens.length} gerador(es) (laranja). Linha ${B.nets[st.net]} acesa (${all.length} peças).`}
 function seqSet(k,v){if(v===''||v==null)delete seqVals[k];else seqVals[k]=v;try{localStorage.setItem(seqKey(),JSON.stringify(seqVals))}catch(e){}renderSeq();const nx=$('seqBox').querySelector('li.now input');if(nx)nx.focus()}
 
 function updScl(){const r=$('sclRow');if(!r)return;r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===scale))}
@@ -1568,7 +1591,7 @@ stage.addEventListener('dragleave',e=>{if(e.target===$('drop'))$('drop').hidden=
 stage.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;const f=e.dataTransfer?.files?.[0];if(f)importFile(f)});
 
 new ResizeObserver(()=>{resize2d();resize3()}).observe(stage);resize2d();
-function loop(){requestAnimationFrame(loop);if(mode==='2d'){hoverTick();if(quick){if(performance.now()-lastI>160){need=true;quick=false}else drawQuick()}if(need&&!quick)draw2d();if(ovNeed&&!quick)drawOv()}else if(renderer){if(foc){foc.k=Math.min(1,foc.k+.05);const e=1-Math.pow(1-foc.k,3);controls.target.lerpVectors(foc.t0,foc.t1,e);camera.position.lerpVectors(foc.c0,foc.c1,e);if(foc.k>=1)foc=null}controls.update();renderer.render(scene,camera)}}
+function loop(){requestAnimationFrame(loop);if(mode==='2d'){hoverTick();if(quick){if(performance.now()-lastI>160){need=true;quick=false}else drawQuick()}if(need&&!quick){draw2d();if(marks.length)ovNeed=true}if(ovNeed)drawOv()}else if(renderer){if(foc){foc.k=Math.min(1,foc.k+.05);const e=1-Math.pow(1-foc.k,3);controls.target.lerpVectors(foc.t0,foc.t1,e);camera.position.lerpVectors(foc.c0,foc.c1,e);if(foc.k>=1)foc=null}controls.update();renderer.render(scene,camera)}}
 loop();updLCD();
 if(typeof renderSt==='function')renderSt();
 syncDmm();if(innerWidth>=1100)openD('dmm');renderNb();renderCal();store.init().then(()=>{nb.load();loadProfile();loadJob();if(typeof stLoad==='function')stLoad();if(B)store.load().then(()=>{renderLog();updLCD()})});

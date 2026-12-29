@@ -1,0 +1,32 @@
+[
+ {
+  "id": "msi-ms-v375",
+  "name": "MSI MS-V375 Rev 8.0",
+  "gpu": "GTX 1650 / 1660 / 1660 Ti / 1660 Super",
+  "brand": "MSI",
+  "file": "boards/msi-ms-v375.json",
+  "comps": 2183,
+  "nets": 1272,
+  "added": "2026-12-17"
+ },
+ {
+  "id": "msi-ms-v341",
+  "name": "MSI MS-V341 Rev 3.0",
+  "gpu": "RX 570 / 480 / 470 (Polaris, GDDR5)",
+  "brand": "MSI",
+  "file": "boards/msi-ms-v341.json",
+  "comps": 1568,
+  "nets": 1269,
+  "added": "2026-12-18"
+ },
+ {
+  "id": "gigabyte-gv-rx570aorus-4gd",
+  "name": "Gigabyte GV-RX570AORUS-4GD 1.0",
+  "gpu": "RX 570 4GB (Polaris, GDDR5) — convertido de .tvw",
+  "brand": "Gigabyte",
+  "file": "boards/gigabyte-gv-rx570aorus-4gd.json",
+  "comps": 1866,
+  "nets": 1269,
+  "added": "2026-12-18"
+ }
+]

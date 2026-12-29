@@ -72,6 +72,136 @@ body.foco #focoX{display:flex;position:fixed;bottom:58px;left:12px;z-index:60;ga
 .mcard table{width:100%;border-collapse:collapse;font-size:12.5px}.mcard td{padding:3px 4px;vertical-align:top;border-top:1px solid #eef2f5}.mcard td:first-child{color:var(--mute);width:96px}
 .mcard .mi{display:flex;gap:6px;margin-top:8px}.mcard .mi input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:14px var(--mono)}
 .mcard .mv{margin:8px 0 0;font-size:13px}
+
+.top .grp{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.top .grp .ib{border:0}
+#locRing{position:fixed;z-index:30;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid #ff6b5e;pointer-events:none;opacity:0}
+#locRing.go{animation:locp 1.1s ease-out 3}
+@keyframes locp{0%{transform:scale(3);opacity:0}30%{opacity:1}100%{transform:scale(.8);opacity:0}}
+#backD{position:fixed;right:12px;bottom:58px;z-index:40}
+.hunt{margin:10px 0;padding:10px 12px;border:1px solid #f0a39c;background:#fff5f4;border-radius:12px;font-size:13px;line-height:1.45}
+.hunt>b{display:block;font-size:14px;color:#a3231a;margin-bottom:4px}.hunt ol{padding-left:18px;margin:6px 0;display:grid;gap:5px}.hunt .hl p{margin:5px 0}.hunt .btn{margin-top:6px}
+
+
+/* dark auto */
+body.dark .btn:hover{border-color:var(--line)}
+body.dark .btn[aria-pressed=true]{background:var(--card)}
+body.dark .chip{background:var(--card)}
+body.dark .role{background:var(--card);border:1px solid var(--line)}
+body.dark .role b{color:var(--ink)}
+body.dark .role p{color:var(--ink)}
+body.dark .role .fix{color:var(--ink)}
+body.dark .sq li.ok{background:var(--card)}
+body.dark .sq li.zero,body.dark .sq li.alta{background:var(--card)}
+body.dark .sq li.baixa{border-color:var(--line);background:var(--card)}
+body.dark .sqn{background:var(--card)}
+body.dark .sqc,body.dark .sqnet{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+body.dark .tag.ok{background:var(--card);color:var(--ink)}
+body.dark .tag.bad{background:var(--card);color:var(--ink)}
+body.dark .tag.warn{background:var(--card);color:var(--ink)}
+body.dark .tag.now{background:var(--card);color:var(--ink)}
+body.dark .sqd{border:1px solid var(--line);background:var(--card)}
+body.dark .sqd.bad{background:var(--card)}
+body.dark .sqd.okd{background:var(--card)}
+body.dark .scl button{color:var(--ink)}
+body.dark .scl button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+body.dark .gstart{border:1px solid var(--line);background:var(--card)}
+body.dark .gstart b{color:var(--ink)}
+body.dark .gstart p{color:var(--ink)}
+body.dark .ghyp li.confirmada b{color:var(--ink)}
+body.dark .hp{background:var(--card)}
+body.dark .glaudo{background:var(--card)}
+body.dark .mcard{background:var(--card)}
+body.dark .mcard .mo{color:var(--ink)}
+body.dark .mcard td{border-top:1px solid var(--line)}
+body.dark .hunt{background:var(--card)}
+body.dark .hunt>b{color:var(--ink)}
+body.dark .bchip{background:var(--card)}
+body.dark .bchip:hover{border-color:var(--line)}
+body.dark .bchip label:hover{background:var(--card)}
+body.dark .ib{color:var(--ink)}
+body.dark .ib:hover{background:var(--card)}
+body.dark .seg{background:var(--card)}
+body.dark #results button:hover,body.dark #results button:focus{background:var(--card)}
+body.dark .status{color:var(--ink)}
+body.dark .legend button[aria-pressed=true]{background:var(--card)}
+body.dark #libQ{background:var(--card)}
+body.dark .bcard{background:var(--card)}
+body.dark .bcard:hover{border-color:var(--line)}
+body.dark .bcard .ico{background:var(--card)}
+body.dark .ic button:hover{background:var(--card)}
+body.dark .tags span{background:var(--card);color:var(--ink)}
+body.dark .acts button:first-child{background:var(--card)}
+body.dark .acts button:hover{background:var(--card)}
+body.dark .qm,body.dark .where{background:var(--card)}
+body.dark .qsc button{background:var(--card)}
+body.dark .qsc button[aria-pressed=true]{background:var(--card)}
+body.dark .qin input{background:var(--card)}
+body.dark .qin select{background:var(--card)}
+body.dark .qin button{color:var(--ink)}
+body.dark .qr.ok{background:var(--card);color:var(--ink)}
+body.dark .qr.bad{background:var(--card);color:var(--ink)}
+body.dark .qr.warn{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+body.dark .wrow{background:var(--card)}
+body.dark .wrow span{color:var(--ink)}
+body.dark #sel .exp{background:var(--card)}
+body.dark #sel summary{color:var(--ink)}
+body.dark .pl button{background:var(--card)}
+body.dark .pl button:hover{background:var(--card)}
+body.dark .grp{color:var(--ink)}
+body.dark .tabs{background:var(--card)}
+body.dark .dmode{background:var(--card)}
+body.dark .scales button[aria-pressed=true]{background:var(--card)}
+body.dark .probe{color:var(--ink)}
+body.dark #verdict{background:var(--card);color:var(--ink)}
+body.dark #verdict.ok{background:var(--card);color:var(--ink)}
+body.dark #verdict.warn{border-color:var(--line);background:var(--card);color:var(--ink)}
+body.dark #verdict.bad{background:var(--card);color:var(--ink)}
+body.dark #log li{background:var(--card);border-left:3px solid var(--line)}
+body.dark .steps2 button{background:var(--card)}
+body.dark .steps2 button.cur{background:var(--card)}
+body.dark #jBody textarea,body.dark #jBody input[type=text]{background:var(--card)}
+body.dark .chips2 button{background:var(--card)}
+body.dark .chips2 button[aria-pressed=true]{background:var(--card)}
+body.dark .warn2{background:var(--card);color:var(--ink)}
+body.dark .ok2{background:var(--card);color:var(--ink)}
+body.dark .rail2{background:var(--card);border-left:4px solid var(--line)}
+body.dark .rail2 button{background:var(--card);color:var(--ink)}
+body.dark .rec{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+body.dark .rec button{background:var(--card);color:var(--ink)}
+body.dark .cal{background:var(--card)}
+body.dark .cal label{color:var(--ink)}
+body.dark .cal input{background:var(--card)}
+body.dark .lineb button{background:var(--card)}
+body.dark .msg.u{background:var(--card);border:1px solid var(--line)}
+body.dark .msg.a{background:var(--card)}
+body.dark .msg button.ref,body.dark #stOut button.ref{background:var(--card);border:1px solid var(--line)}
+body.dark .sugs button{color:var(--ink)}
+body.dark #nbList li{background:var(--card)}
+body.dark .pbar{background:var(--card)}
+body.dark .lesson{background:var(--card)}
+body.dark .lesson p{color:var(--ink)}
+body.dark .foc button{background:var(--card);border:1px solid var(--line)}
+body.dark .task{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+body.dark #stOut .q{background:var(--card)}
+body.dark #stOut .q button.ok{color:var(--ink);background:var(--card)}
+body.dark #stOut .q button.no{color:var(--ink);background:var(--card)}
+body.dark #stList button{color:var(--ink)}
+body.dark #stList button:hover{background:var(--card)}
+body.dark #stList button.cur{background:var(--card)}
+body.dark #stList i{border:2px solid var(--line)}
+/* modo escuro */
+body.dark .chip{background:color-mix(in srgb,var(--k) 18%,#1e2125)!important;color:color-mix(in srgb,var(--k) 70%,#fff)!important;border-color:color-mix(in srgb,var(--k) 40%,#1e2125)!important}
+body.dark{--bg:#141619;--card:#1e2125;--line:#33383e;--ink:#e6e9ec;--mute:#99a2ab;--acc:#4fb0e8;--g:#4cc38a;--r:#ff6b5e;--o:#f0b44c;color-scheme:dark;background:var(--bg);color:var(--ink)}
+body.dark .role,body.dark .gstart,body.dark .scl button[aria-pressed=true],body.dark .sqc,body.dark .sqnet,body.dark .mcard{background:#18283a;border-color:#2f4b66;color:#cfe2f1}
+body.dark .role b,body.dark .gstart b{color:#7cc4f0}body.dark .role p,body.dark .gstart p,body.dark .mcard .mo{color:#c3ccd4}
+body.dark .sq li,body.dark .ghyp,body.dark .scl button,body.dark input,body.dark textarea,body.dark select{background:var(--card);color:var(--ink);border-color:var(--line)}
+body.dark .sq li.ok,body.dark .glaudo,body.dark .sqd.okd{background:#14271d;border-color:#2c6b48}body.dark .sq li.zero,body.dark .sq li.alta,body.dark .sqd.bad,body.dark .hunt{background:#2a1716;border-color:#7a2f2a}
+body.dark .sq li.baixa,body.dark .sqd{background:#2a2112;border-color:#6b5420}body.dark .hunt>b{color:#ff9a90}
+body.dark .tag.ok{background:#173a28;color:#7be0a8}body.dark .tag.bad{background:#3d1a18;color:#ff9a90}body.dark .tag.warn{background:#3a2c12;color:#f5c66b}body.dark .tag.now{background:#16304a;color:#8fd0f7}
+body.dark .sqn,body.dark .hp{background:#2b3036;color:var(--ink)}body.dark .mcard td{border-top-color:#2b3036}
+body.dark .msg.a{background:var(--card);color:var(--ink)}
+body.dark .bchip,body.dark .seg button[aria-pressed=true],body.dark .btn,body.dark .ib{color:var(--ink)}body.dark .seg button[aria-pressed=true]{background:#2b3036}body.dark .bchip span{color:var(--ink)}body.dark .rec{background:#2a2112;border-color:#6b5420;color:#f1dfae}body.dark .msg.u{background:#18283a;color:#dbe9f5}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -113,12 +243,12 @@ body.foco #focoX{display:flex;position:fixed;bottom:58px;left:12px;z-index:60;ga
   <div class="tb">
     <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="G1, C378, NVVDD…" autocomplete="off" aria-label="Buscar componente ou rede"><div id="results" role="listbox"></div></div>
     <div class="seg" role="group" aria-label="Lado"><button id="s-top" aria-pressed="false">Superior</button><button id="s-both" aria-pressed="true">Ambas</button><button id="s-bot" aria-pressed="false">Inferior</button></div>
-    <button class="ib" id="rotL" title="Girar à esquerda" aria-label="Girar à esquerda"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <div class="grp"><button class="ib" id="rotL" title="Girar à esquerda" aria-label="Girar à esquerda"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
     <button class="ib" id="rotR" title="Girar à direita" aria-label="Girar à direita"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
-    <button class="ib" id="fitB" title="Enquadrar placa" aria-label="Enquadrar placa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <div class="seg" role="group" aria-label="Modo"><button id="m-2d" aria-pressed="true">2D</button><button id="m-3d" aria-pressed="false">3D</button><button id="m-xr" aria-pressed="false">Raio-X</button></div>
+    <button class="ib" id="fitB" title="Enquadrar placa" aria-label="Enquadrar placa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="seg" role="group" aria-label="Modo" hidden><button id="m-2d" aria-pressed="true">2D</button><button id="m-3d" aria-pressed="false">3D</button><button id="m-xr" aria-pressed="false">Raio-X</button></div>
   </div>
-  <div class="hr"><button class="ib" id="fsBtn" title="Tela cheia" aria-label="Tela cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M14 8h3v3M10 14H7v-3"/></svg></button><button class="btn" id="pBtn" aria-pressed="false">Ferramentas</button></div>
+  <div class="hr"><button class="ib" id="themeB" title="Modo escuro" aria-label="Alternar modo escuro" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="ib" id="fsBtn" title="Tela cheia" aria-label="Tela cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M14 8h3v3M10 14H7v-3"/></svg></button><button class="btn" id="pBtn" aria-pressed="false">Ferramentas</button></div>
 </header>
 
 <style>
@@ -222,7 +352,8 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
     <div class="cb"><div class="nl"><span id="cL">NET</span><span id="cCls"></span></div><div class="nn" id="cNet"></div><div class="nc" id="cCnt"></div><div id="sel"></div></div>
   </div>
 
-  <div id="focoX"><button class="btn" id="focoOpen">Abrir placa</button><input id="focoQ" placeholder="Buscar: U300, C378…" style="width:170px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px var(--mono)"><button class="btn" id="focoTools">Ferramentas</button><button class="btn" id="focoExit">Sair da tela cheia</button></div>
+  <button id="backD" class="btn pri" hidden>↩ Voltar ao painel</button>
+<div id="focoX"><button class="btn" id="focoOpen">Abrir placa</button><input id="focoQ" placeholder="Buscar: U300, C378…" style="width:170px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13px var(--mono)"><button class="btn" id="focoTools">Ferramentas</button><button class="btn" id="focoExit">Sair da tela cheia</button></div>
 <div id="lib" hidden role="dialog" aria-modal="true" aria-labelledby="libT">
     <div class="libbox">
       <div class="libh"><h2 id="libT">Abrir placa de vídeo</h2><button class="ib" id="libX" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -400,6 +531,7 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
         </div>
         <div class="probe">Preta: <span id="pblk">GND</span> · Vermelha: <b id="pred">clique num pino</b></div>
         <div class="rec" id="rec" hidden></div>
+        <div id="huntBox"></div>
         <details class="cal" id="cal"><summary>Ajustar ao meu multímetro: <span id="calName">Mechanic V96C</span></summary>
           <p class="sub">Cada multímetro marca um pouco diferente, principalmente no diodo. Faça isso uma vez e o simulado e as comparações ficam perto do seu aparelho.</p>
           <label>Nome do multímetro<input id="cName" type="text" value="Mechanic V96C"></label>
@@ -645,7 +777,9 @@ const stage=$('stage');
 const cv=$('c2d'),g2=cv.getContext('2d'),ov=$('c2o'),go=ov.getContext('2d');
 const snap=document.createElement('canvas'),gs=snap.getContext('2d');let snapM=null;
 const V={s:.1,ox:0,oy:0,rot:0,sides:'both'};let fitS=.1;let LAY=null,need=true,dpr=1,cache=null,selC=null,selDirty=true,quick=false,lastI=0,ovNeed=false;
-const C2={bg:'#eef2f5',board:'#fbfcfd',edge:'#4f97b7',pad:'#d4ad5f',padS:'#a9852f',trace:'#c9d6df',via:'#c1cbd4',comp:'#8fb3c6',text:'#5b6b79',sel:'#1f7fb8',probe:'#d93025',hov:'#16212c',gnd:'#d4ad5f'};
+const C2={bg:'#eef2f5',board:'#fbfcfd',edge:'#4f97b7',pad:'#d4ad5f',padS:'#a9852f',trace:'#c9d6df',via:'#c1cbd4',comp:'#8fb3c6',text:'#5b6b79',sel:'#1f7fb8',probe:'#d93025',hov:'#16212c',gnd:'#d4ad5f',trHi:'#e1e8ee',padDim:'#ebe5d9',outl:'#3b4a57',big:'#33424f',lbl:'#8394a3'};
+const C2L={...C2},C2D={bg:'#141619',board:'#1d2024',edge:'#5b9fc0',pad:'#b8954d',padS:'#7d6633',trace:'#2f343a',via:'#3d4248',comp:'#4f7a90',text:'#9aa3ab',sel:'#4fb0e8',probe:'#ff6b5e',hov:'#ffffff',gnd:'#b8954d',trHi:'#262a2f',padDim:'#3a3a36',outl:'#c9d4de',big:'#d7dde2',lbl:'#7c8792'};
+function setTheme(d){document.body.classList.toggle('dark',d);Object.assign(C2,d?C2D:C2L);try{localStorage.setItem('bvlab:theme',d?'dark':'light')}catch(e){}const t=document.getElementById('themeB');if(t)t.setAttribute('aria-pressed',d);try{cache=null;need=true}catch(e){}}
 function layout(){const w=B.w,h=B.h,g=w*.07;LAY=V.sides==='both'?{o:[0,w+g],W:2*w+g,H:h,show:[0,1]}:{o:[0,0],W:w,H:h,show:[V.sides==='top'?0:1]};cache=null;selDirty=true}
 function Lx(x,sd){return sd?LAY.o[1]+(B.b.x1-x):LAY.o[0]+(x-B.b.x0)}function Ly(y){return B.b.y1-y}
 function matOf(v){const m=new DOMMatrix();m.translateSelf(v.ox*dpr,v.oy*dpr);m.scaleSelf(v.s*dpr,v.s*dpr);m.rotateSelf(v.rot);m.translateSelf(-LAY.W/2,-LAY.H/2);return m}
@@ -692,13 +826,13 @@ function draw2d(){need=false;quick=false;const W=cv.width,H=cv.height;g2.setTran
  const m=mat();g2.setTransform(m);const px=1/(V.s*dpr);const hi=selNet>=0||!!railHi||selComp>=0;const vb=viewBox();
  for(const sd of LAY.show){const c=cache[sd],x0=Lx(sd?B.b.x1:B.b.x0,sd),y0=Ly(B.b.y1);
   g2.fillStyle=C2.board;g2.fillRect(x0,y0,B.w,B.h);g2.strokeStyle=C2.edge;g2.lineWidth=1.6*px;g2.strokeRect(x0,y0,B.w,B.h);
-  g2.beginPath();for(let i=0;i<B.holes.length;i+=3){const x=Lx(B.holes[i],sd),y=Ly(B.holes[i+1]),r=Math.max(B.holes[i+2]/2,3*px);g2.moveTo(x+r,y);g2.arc(x,y,r,0,7)}g2.lineWidth=1.4*px;g2.strokeStyle='#3b4a57';g2.stroke();
+  g2.beginPath();for(let i=0;i<B.holes.length;i+=3){const x=Lx(B.holes[i],sd),y=Ly(B.holes[i+1]),r=Math.max(B.holes[i+2]/2,3*px);g2.moveTo(x+r,y);g2.arc(x,y,r,0,7)}g2.lineWidth=1.4*px;g2.strokeStyle=C2.outl;g2.stroke();
   g2.lineWidth=Math.max(4,1*px);g2.lineCap='round';
-  if(hi||!railCols){g2.strokeStyle=hi?'#e1e8ee':C2.trace;g2.stroke(c.allTr)}else c.tr.forEach((p,k)=>{g2.strokeStyle=k==='SIG'?C2.trace:RAIL[k].col;g2.globalAlpha=k==='SIG'?1:.35;g2.stroke(p)});g2.globalAlpha=1;
+  if(hi||!railCols){g2.strokeStyle=hi?C2.trHi:C2.trace;g2.stroke(c.allTr)}else c.tr.forEach((p,k)=>{g2.strokeStyle=k==='SIG'?C2.trace:RAIL[k].col;g2.globalAlpha=k==='SIG'?1:.35;g2.stroke(p)});g2.globalAlpha=1;
   if(V.s*dpr>.08){g2.fillStyle=C2.via;g2.fill(c.via)}
   if(!hi&&railCols){g2.globalAlpha=.18;c.fill.forEach((p,k)=>{g2.fillStyle=RAIL[k].col;g2.fill(p)});g2.globalAlpha=1}
   g2.strokeStyle=C2.comp;g2.lineWidth=1*px;g2.stroke(c.out);
-  if(hi||!railCols){g2.fillStyle=hi?'#ebe5d9':C2.pad;g2.fill(c.allPads);if(!hi&&V.s*dpr>.25){g2.strokeStyle=C2.padS;g2.lineWidth=.6*px;g2.stroke(c.allPads)}}else c.pad.forEach((p,k)=>{g2.fillStyle=k==='SIG'?C2.pad:k==='GND'?C2.gnd:RAIL[k].col;g2.fill(p)});
+  if(hi||!railCols){g2.fillStyle=hi?C2.padDim:C2.pad;g2.fill(c.allPads);if(!hi&&V.s*dpr>.25){g2.strokeStyle=C2.padS;g2.lineWidth=.6*px;g2.stroke(c.allPads)}}else c.pad.forEach((p,k)=>{g2.fillStyle=k==='SIG'?C2.pad:k==='GND'?C2.gnd:RAIL[k].col;g2.fill(p)});
   const s=selC&&selC[sd];
   if(s){if(selNet>=0||railHi){g2.strokeStyle=selNet>=0?(B.rail[selNet]==='GND'?'#7c9ab3':C2.sel):RAIL[railHi].col;g2.lineWidth=Math.max(6,2*px);g2.globalAlpha=.8;g2.stroke(s.tr);g2.globalAlpha=1}
    s.pads.forEach((p,col)=>{g2.fillStyle=col;g2.fill(p)})}
@@ -706,8 +840,8 @@ function draw2d(){need=false;quick=false;const W=cv.width,H=cv.height;g2.setTran
   g2.textAlign='center';g2.textBaseline='middle';let lastF='';
   for(const L of c.labels){if(L.x<vb.x0-L.mx||L.x>vb.x1+L.mx||L.y<vb.y0-L.mx||L.y>vb.y1+L.mx)continue;const scr=L.mn*V.s;if(scr<16&&!(L.big&&L.mx*V.s>40))continue;
    let fz=Math.min(L.mn*.42,L.lw/(L.name.length*.62),14*px*(L.big?1.4:1));if(L.big)fz=Math.max(fz,12*px);if(fz*V.s<7)continue;
-   const f=`600 ${fz.toFixed(1)}px "JetBrains Mono",monospace`;if(f!==lastF){g2.font=f;lastF=f}g2.fillStyle=selComp>=0&&B.comps[selComp]===L.cp?C2.sel:L.big?'#33424f':C2.text;g2.fillText(L.name,L.x,L.y)}}
- if(LAY.show.length>1){g2.setTransform(1,0,0,1,0,0);g2.font=`600 ${12*dpr}px "JetBrains Mono",monospace`;g2.fillStyle='#8394a3';g2.textAlign='left';[[0,'SUPERIOR'],[1,'INFERIOR (espelhada)']].forEach(([sd,t])=>{const[x,y]=toScreen(LAY.o[sd],-60);g2.fillText(t,x*dpr,y*dpr)})}
+   const f=`600 ${fz.toFixed(1)}px "JetBrains Mono",monospace`;if(f!==lastF){g2.font=f;lastF=f}g2.fillStyle=selComp>=0&&B.comps[selComp]===L.cp?C2.sel:L.big?C2.big:C2.text;g2.fillText(L.name,L.x,L.y)}}
+ if(LAY.show.length>1){g2.setTransform(1,0,0,1,0,0);g2.font=`600 ${12*dpr}px "JetBrains Mono",monospace`;g2.fillStyle=C2.lbl;g2.textAlign='left';[[0,'SUPERIOR'],[1,'INFERIOR (espelhada)']].forEach(([sd,t])=>{const[x,y]=toScreen(LAY.o[sd],-60);g2.fillText(t,x*dpr,y*dpr)})}
  // foto para o modo rápido
  if(snap.width!==W||snap.height!==H){snap.width=W;snap.height=H}gs.setTransform(1,0,0,1,0,0);gs.drawImage(cv,0,0);snapM=m;ovNeed=true;
  $('st-z').textContent='Zoom: '+Math.round(V.s/fitS*100)+'%'}
@@ -897,7 +1031,7 @@ const TABS={sq:['t-sq','p-sq'],job:['t-job','p-job'],dmm:['t-dmm','p-dmm'],ai:['
 let lastTab='dmm';function openD(k){lastTab=k;$('pBtn').setAttribute('aria-pressed','true');const d=$('drawer'),was=d.hidden;d.hidden=false;stage.classList.add('drawer-open');for(const t in TABS){$(TABS[t][0]).setAttribute('aria-selected',t===k);$(TABS[t][1]).hidden=t!==k}if(was&&mode==='2d'){V.ox-=Math.min(206,cv.clientWidth*.25);need=true}}
 for(const t in TABS)$(TABS[t][0]).onclick=()=>{openD(t);if(t==='sq')renderSeq()};
 $('seqBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ci!==undefined){const ci=+b.dataset.ci;if(b.dataset.pin!==undefined&&typeof selectPin==='function'){selectPin(+b.dataset.pin)}else selectComp(ci);return}
+ if(b.dataset.ci!==undefined){goComp(+b.dataset.ci);return}
  if(b.dataset.n!==undefined&&typeof selectNet==='function'){selectNet(+b.dataset.n);return}
  if(b.dataset.ok){const i=$('seqBox').querySelector(`input[data-k="${b.dataset.ok}"]`);const v=parseFloat((i.value||'').replace(',','.'));seqSet(b.dataset.ok,isNaN(v)?'':v);return}
  if(b.dataset.clr){seqSet(b.dataset.clr,'');return}
@@ -965,6 +1099,11 @@ function seqSet(k,v){if(v===''||v==null)delete seqVals[k];else seqVals[k]=v;try{
 function updScl(){const r=$('sclRow');if(!r)return;r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===scale))}
 $('sclRow').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;if(dmMode!=='real'){dmMode='real'}if(k==='dcv'){setPos('dcv')}else{if(pos!=='ohm'){pos='ohm'}sub=k;calcScale();resetKeys();saveDmm();tick2();syncDmm()}updScl()});
 setTimeout(()=>{try{if(dmMode!=='real'){dmMode='real';saveDmm()}if(pos!=='dcv'&&pos!=='ohm'){pos='ohm';sub='diode';calcScale();saveDmm();syncDmm()}updScl()}catch(e){}},300);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gc]');if(g){goComp(+g.dataset.gc);return}const h=e.target.closest('[data-hunt-ai]');if(h){const n=+h.dataset.huntAi;openD('ai');ask(`A linha ${B.nets[n]} deu curto no multímetro. Me guie para achar a peça em curto, uma medição por vez.`)}});
+$('backD').onclick=()=>{$('drawer').hidden=false;$('backD').hidden=true;try{resize2d()}catch(e){}};
+$('themeB').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+try{if(localStorage.getItem('bvlab:theme')==='dark')setTheme(true)}catch(e){}
+try{if(mode!=='2d')setMode('2d')}catch(e){}
 /* ---------- legenda e linhas ---------- */
 function renderLegend(){if(!B)return;$('legend').innerHTML=`<button class="chip" data-cols="1" aria-pressed="${railCols}" style="--k:#33424f">Cores ${railCols?'on':'off'}</button>`+[...ORDER,'GND'].filter(k=>B.rail.includes(k)).map(k=>`<button class="chip" data-r="${k}" aria-pressed="${railHi===k}" style="--k:${RAIL[k].col}"><i></i>${RAIL[k].l}</button>`).join('')}
 $('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cols){railCols=!railCols;try{localStorage.setItem('bvlab:cols',railCols?'1':'0')}catch(err){}need=true;renderLegend();return}railHi=railHi===b.dataset.r?null:b.dataset.r;selNet=-1;selComp=-1;probePin=-1;$('card').hidden=true;refresh()});
@@ -1045,7 +1184,7 @@ let ac=null;function beep(){try{ac=ac||new(window.AudioContext||window.webkitAud
 function readVal(){const v=parseFloat(String($('rv').value).replace(',','.'));return isNaN(v)?null:v*parseFloat($('ru').value)}
 const pinTag=()=>`${B.comps[B.P.comp[probePin]].name}.${B.P.name[probePin]}`;
 $('bReg').onclick=async()=>{const n=curNet();if(n<0){verdict('warn','Clique primeiro num pino da rede (ponteira vermelha).');return}const v=readVal();if(v==null){verdict('warn','Digite o valor que apareceu no seu multímetro.');return}
- if(scale==='none'||scale==='off'){verdict('warn','Gire a chave para V⎓ ou Ω/→|/•))) para medir linhas.');return}const[c,t0]=judge(B.nets[n],scale,v);const t=t0+' Regra: '+bands(B.nets[n],scale).txt+'.';if((scale==='diode'&&v<.05)||(scale==='cont'&&v<50))beep();verdict(c,t);
+ if(scale==='none'||scale==='off'){verdict('warn','Gire a chave para V⎓ ou Ω/→|/•))) para medir linhas.');return}const[c,t0]=judge(B.nets[n],scale,v);const t=t0+' Regra: '+bands(B.nets[n],scale).txt+'.';if((scale==='diode'&&v<.05)||(scale==='cont'&&v<50))beep();verdict(c,t);try{renderHunt(c==='bad'&&scale!=='dcv'?n:-1)}catch(e){console.warn(e)}
  const rd={board:boardId(),net:B.nets[n],pin:pinTag(),scale,v,verdict:c,note:t,t:Date.now()};readings.unshift(rd);await store.addReading(rd);renderLog();updLCD();renderJob()};
 $('bRef').onclick=async()=>{setTimeout(loadProfile,800);const n=curNet(),v=readVal();if(n<0||v==null){verdict('warn','Clique num pino e digite a leitura da placa boa.');return}
  if(scale==='none'||scale==='off'){verdict('warn','Gire a chave para V⎓ ou Ω/→|.');return}const rf={board:boardId(),net:B.nets[n],scale:eff(scale),v,t:Date.now()};refs[rf.net+'|'+eff(scale)]=rf;await store.setRef(rf);verdict('ok',`Referência salva: ${rf.net} = ${fs(v,scale)} (placa boa). As próximas leituras dessa rede serão comparadas com ela.`);
@@ -1156,7 +1295,7 @@ function qmHTML(n){const name=B.nets[n],r=B.rail[n];const sc=scale==='none'||sca
   <div class="qrule" id="qRule">${esc(bands(name,sc).txt)}</div><div id="qRes"></div></div>`}
 function setScaleKey(k){if(k==='dcv'){if(pos!=='dcv'){pos='dcv';calcScale();resetKeys();saveDmm();syncDmm()}}else{pos='ohm';sub=k;calcScale();resetKeys();saveDmm();syncDmm()}}
 async function register(v,where){const n=curNet();if(n<0)return null;if(scale==='none'||scale==='off')return null;const[c,t0]=judge(B.nets[n],scale,v);const t=t0+' Regra: '+bands(B.nets[n],scale).txt+'.';
- if((scale==='diode'&&v<.05)||(scale==='cont'&&v<50))beep();verdict(c,t);const rd={board:boardId(),net:B.nets[n],pin:pinTag(),scale,v,verdict:c,note:t,t:Date.now()};readings.unshift(rd);await store.addReading(rd);renderLog();updLCD();renderJob();return{c,t}}
+ if((scale==='diode'&&v<.05)||(scale==='cont'&&v<50))beep();verdict(c,t);try{renderHunt(c==='bad'&&scale!=='dcv'?n:-1)}catch(e){}const rd={board:boardId(),net:B.nets[n],pin:pinTag(),scale,v,verdict:c,note:t,t:Date.now()};readings.unshift(rd);await store.addReading(rd);renderLog();updLCD();renderJob();return{c,t}}
 $('sel').addEventListener('click',async e=>{const w=e.target.closest('[data-wp]');if(w){const i=+w.dataset.wp;setProbe(i);if(B.P.net[i]>=0){selNet=B.P.net[i];refresh()}card();focusPt(B.P.x[i],B.P.y[i],B.P.side[i],150);return}
  const q=e.target.closest('[data-qs]');if(q){setScaleKey(q.dataset.qs);document.querySelectorAll('.qsc button').forEach(b=>b.setAttribute('aria-pressed',b===q));$('qu').innerHTML=SC[scale].u.map(([t,v])=>`<option value="${v}">${t}</option>`).join('');const n=curNet()>=0?curNet():selNet;if(n>=0)$('qRule').textContent=bands(B.nets[n],scale).txt;return}
  if(e.target.id==='qGo'){await qGo()}});
@@ -1165,7 +1304,7 @@ async function qGo(){const v=parseFloat(String($('qv').value).replace(',','.'));
  const vv=v*parseFloat($('qu').value);if(scale==='none'||scale==='off'){const btn=document.querySelector('.qsc button[aria-pressed=true]');setScaleKey(btn?btn.dataset.qs:'diode')}
  if(curNet()<0&&selNet>=0){const p=wherePts(selNet)[0];const pi=p?p.i:B.netPins[selNet][0];if(pi!=null){setProbe(pi);card()}}
  const r=await register(vv);if(!r)return;const lab=r.c==='ok'?'BOM':r.c==='bad'?(scale==='dcv'?'RUIM':'RUIM · CURTO'):'ATENÇÃO';
- const box=$('qRes');if(box)box.innerHTML=`<div class="qr ${r.c}"><b>${lab}</b> — ${esc(fs(vv,scale))}<br>${esc(r.t)}</div>`}
+ const box=$('qRes');if(box)box.innerHTML=`<div class="qr ${r.c}"><b>${lab}</b> — ${esc(fs(vv,scale))}<br>${esc(r.t)}</div>`+(r.c==='bad'&&scale!=='dcv'&&curNet()>=0?huntNet(curNet()):'')}
 /* ---------- armazenamento ---------- */
 const safe=s=>s.replace(/[^A-Za-z0-9_-]/g,'_');
 const store={db:null,
@@ -1229,7 +1368,7 @@ function ctx(){const n=curNet();return jobCtx()+`\n\n[Contexto da tela: ponteira
 function md(t){const L=esc(t).split('\n');let out='',ul=false;for(const l of L){const m=l.match(/^\s*[-*•]\s+(.*)/);if(m){if(!ul){out+='<ul>';ul=true}out+='<li>'+m[1]+'</li>'}else{if(ul){out+='</ul>';ul=false}if(l.trim())out+='<p>'+l+'</p>'}}if(ul)out+='</ul>';
  out=out.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');return out.replace(/(^|[\s(>,:;/])([A-Z][A-Z0-9_#*]{1,40})(?=[\s).,:;<!?/]|$)/g,(s,a,w)=>B&&(B.cIdx[w]!==undefined||B.nIdx[w]!==undefined)?`${a}<button class="ref" data-t="${w}">${w}</button>`:s)}
 function focusT(w){if(!B)return;if(B.nIdx[w]!==undefined){probePin=-1;selectNet(B.nIdx[w])}else if(B.cIdx[w]!==undefined)selectComp(B.cIdx[w])}
-$('chat').addEventListener('click',e=>{const b=e.target.closest('button.ref');if(b)focusT(b.dataset.t)});
+$('chat').addEventListener('click',e=>{const b=e.target.closest('button.ref');if(b){const w=b.dataset.t;if(B&&B.cIdx[w]!==undefined)goComp(B.cIdx[w]);else focusT(w)}});
 function addMsg(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('chat').appendChild(d);$('dbody').scrollTop=1e9;return d}
 async function ask(text){if(busy||!text.trim()||!B)return;if(!sample){$('aiOff').hidden=false;return}busy=true;$('aiSend').disabled=true;
  addMsg('u',esc(text));hist.push({role:'user',content:text});const box=addMsg('a','<div class="tool">pensando…</div>');let tools=[];
@@ -1291,6 +1430,30 @@ MODO REPARO GUIADO (ativo). Siga o método, uma etapa por vez:
 7. Quando tiver certeza (ou o técnico disser que resolveu), salve com laudo_salvar e anote no caderno.
 Medições já feitas neste reparo: ${guia.meds.filter(m=>m.valor!=null).map(m=>`#${m.n} ${m.peca} ${m.escala} placa ${m.estado}: ${m.valor} (esperado ${m.esperado})`).join(' | ')||'nenhuma'}.
 Hipóteses atuais: ${guia.hyps.map(h=>`[${h.prioridade}] ${h.titulo} (${h.status})`).join(' | ')||'nenhuma ainda'}.`:''}
+
+/* ---------- localizador e caça ao curto ---------- */
+function showLoc(x,y,sd){try{if(mode!=='2d'||!B)return;const[sx,sy]=toScreen(Lx(x,sd),Ly(y));const r=cv.getBoundingClientRect();let d=$('locRing');if(!d){d=document.createElement('div');d.id='locRing';document.body.appendChild(d)}d.style.left=(r.left+sx)+'px';d.style.top=(r.top+sy)+'px';d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}catch(e){}}
+function goComp(ci){const narrow=!$('drawer').hidden&&$('drawer').getBoundingClientRect().width>cv.clientWidth*.6;if(narrow){$('drawer').hidden=true;$('backD').hidden=false;try{resize2d()}catch(e){}}selectComp(ci);const c=B.comps[ci];setTimeout(()=>showLoc(c.cx,c.cy,c.side),60)}
+function huntNet(n){const ps=B.netPins[n]||[];const m=new Map();ps.forEach(i=>{const ci=B.P.comp[i];if(!m.has(ci))m.set(ci,0);m.set(ci,m.get(ci)+1)});
+ const L=[...m.keys()].map(ci=>{const c=B.comps[ci],nm=c.name,pre=(nm.match(/^[A-Z]+/)||[''])[0],np=c.p1-c.p0;let k,p,why;
+  if(/^(P?C|EC|CE)$/.test(pre)){k='Capacitor';p=np<=2?1:2;why='capacitor cerâmico em curto é a causa mais comum'}
+  else if(/^(P?Q|QM|M)$/.test(pre)){k='MOSFET';p=1;why='MOSFET em curto (dreno–fonte) derruba a linha'}
+  else if(/^(P?L|IND)$/.test(pre)){k='Bobina';p=4;why='não costuma entrar em curto: tire ela para dividir a linha em duas partes'}
+  else if(/^(P?D|ZD|TVS)$/.test(pre)){k='Diodo/TVS';p=2;why='diodo de proteção em curto'}
+  else if(/^(P?U|IC|MU)$/.test(pre)){k=np>500?'GPU':'CI';p=np>500?6:5;why=np>500?'só depois de descartar todo o resto':'CI em curto: suspeite por último'}
+  else if(/^(P?R|RN)$/.test(pre)){k='Resistor';p=6;why='raramente é o curto'}else{k='Outro';p=5;why=''}
+  return{ci,nm,k,p,why,dev:c.dev||''}}).sort((a,b)=>a.p-b.p||a.nm.localeCompare(b.nm));
+ const nv=netVolt(B.nets[n]);const INJ=nv?Math.min(1,nv):0.8;const coils=L.filter(x=>x.k==='Bobina');const by=k=>L.filter(x=>x.k===k);
+ const chips=a=>a.slice(0,14).map(x=>`<button class="sqc" data-gc="${x.ci}" title="${esc(x.dev)}">${esc(x.nm)}</button>`).join(' ')+(a.length>14?` <small>+${a.length-14}</small>`:'');
+ return `<div class="hunt"><b>Caça ao curto na linha ${esc(B.nets[n])}</b>
+ <p>Todas as peças dessa linha estão ligadas juntas, então o multímetro mostra o mesmo valor em qualquer uma. Para achar a culpada:</p>
+ <ol><li><b>Olhe e sinta:</b> procure peça estufada, trincada ou queimada perto da GPU e do VRM.</li>
+ ${coils.length?`<li><b>Divida a linha:</b> levante uma ponta da bobina ${chips(coils)} e meça de novo nos dois lados. O lado que continua em curto é onde está o defeito.</li>`:''}
+ <li><b>Injete tensão:</b> fonte em <b>${String(INJ).replace('.',',')} V</b> com corrente limitada (1–3 A) na linha. A peça em curto esquenta: ache com o dedo, álcool isopropílico ou câmera térmica. Nunca passe da tensão normal da linha.</li>
+ <li><b>Menor resistência:</b> em Ω, o ponto que der o <b>menor valor</b> costuma ser o mais perto do curto.</li></ol>
+ <div class="hl">${by('MOSFET').length?`<p><span class="tag bad">1º</span> MOSFETs: ${chips(by('MOSFET'))}</p>`:''}${by('Capacitor').length?`<p><span class="tag warn">2º</span> Capacitores (${by('Capacitor').length}): ${chips(by('Capacitor'))}</p>`:''}${by('Diodo/TVS').length?`<p><span class="tag warn">3º</span> Diodos: ${chips(by('Diodo/TVS'))}</p>`:''}${L.filter(x=>x.k==='CI'||x.k==='GPU').length?`<p><span class="tag now">por último</span> CIs/GPU: ${chips(L.filter(x=>x.k==='CI'||x.k==='GPU'))}</p>`:''}</div>
+ <button class="btn" data-hunt-ai="${n}">Caçar o curto com o agente</button></div>`}
+function renderHunt(n){const b=$('huntBox');if(!b)return;b.innerHTML=n>=0?huntNet(n):''}
 
 /* ---------- estudo diário ---------- */
 const LES=[

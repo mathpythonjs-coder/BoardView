@@ -1804,7 +1804,18 @@ function drawAnn(){if(!ANN.length)return;go.setTransform(dpr,0,0,dpr,0,0);go.fon
   go.fillStyle='#f5c400';go.strokeStyle='#5c4a00';go.lineWidth=1.2;go.beginPath();go.moveTo(x,y);go.lineTo(x-7,y-12);go.lineTo(x+7,y-12);go.closePath();go.fill();go.stroke();
   go.beginPath();go.arc(x,y-17,9,0,7);go.fill();go.stroke();go.fillStyle='#3a2f00';go.textAlign='center';go.fillText(String(k+1),x,y-17);
   if(V.s/fitS>2.2||a._hot){const t=a.txt.length>42?a.txt.slice(0,40)+'…':a.txt;go.textAlign='left';const tw=go.measureText(t).width+12;go.fillStyle='rgba(255,248,205,.96)';go.fillRect(x+12,y-27,tw,20);go.strokeRect(x+12,y-27,tw,20);go.fillStyle='#3a2f00';go.fillText(t,x+18,y-17)}})}
-const _drawOv=drawOv;drawOv=function(){_drawOv();if(!B||quick)return;try{drawMulti()}catch(e){}try{drawWeb()}catch(e){}try{drawAnn()}catch(e){}};
+/* numeração dos pads da peça selecionada: primeiro (verde) e último (laranja) */
+const natCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});
+function drawPadNums(){const ci=selComp>=0?selComp:probePin>=0?B.P.comp[probePin]:-1;if(ci<0)return;const c=B.comps[ci];if(!c||!LAY.show.includes(c.side)||c.p1-c.p0<2)return;
+ const ids=[];for(let i=c.p0;i<c.p1;i++)ids.push(i);ids.sort((a,b)=>natCmp(B.P.name[a],B.P.name[b]));const first=ids[0],last=ids[ids.length-1];
+ go.setTransform(dpr,0,0,dpr,0,0);go.textAlign='center';go.textBaseline='middle';const dark=document.body.classList.contains('dark');
+ const many=ids.length>80;
+ for(const i of ids){const[x,y]=pinScr(i);const sz=Math.min(B.P.w[i],B.P.h[i])*V.s;const isF=i===first,isL=i===last;if(!isF&&!isL&&(many&&sz<16||sz<7))continue;
+  const t=B.P.name[i];const fs=isF||isL?12:Math.max(9,Math.min(13,sz*.7));go.font=`700 ${fs}px ui-monospace,monospace`;const tw=go.measureText(t).width+8,th=fs+5;
+  if(isF||isL){const col=isF?'#0a9d58':'#f08c00';go.strokeStyle=col;go.lineWidth=2.5;go.beginPath();go.arc(x,y,Math.max(7,sz*.75),0,7);go.stroke();
+   const tag=(isF?'1º · ':'último · ')+t;go.font='700 11px ui-monospace,monospace';const w2=go.measureText(tag).width+10;const ox=x+Math.max(9,sz*.75)+2;go.fillStyle=col;go.fillRect(ox,y-9,w2,18);go.fillStyle='#fff';go.textAlign='left';go.fillText(tag,ox+5,y);go.textAlign='center'}
+  else{go.fillStyle=dark?'rgba(10,14,18,.82)':'rgba(255,255,255,.9)';go.fillRect(x-tw/2,y-th/2,tw,th);go.fillStyle=dark?'#e6edf3':'#10202c';go.fillText(t,x,y)}}}
+const _drawOv=drawOv;drawOv=function(){_drawOv();if(!B||quick)return;try{drawPadNums()}catch(e){}try{drawMulti()}catch(e){}try{drawWeb()}catch(e){}try{drawAnn()}catch(e){}};
 const _click2d=click2d;click2d=function(mx,my){const hit=ANN.findIndex(a=>a._s&&Math.hypot(a._s[0]-mx,a._s[1]+17-my)<12);if(hit>=0){openD('an');renderAnn(hit);ANN.forEach((a,k)=>a._hot=k===hit);ovNeed=true;return}_click2d(mx,my)};
 function selLabel(){if(probePin>=0){const c=B.comps[B.P.comp[probePin]];return{comp:c.name,pin:B.P.name[probePin],t:c.name+'.'+B.P.name[probePin]}}if(selComp>=0)return{comp:B.comps[selComp].name,pin:null,t:B.comps[selComp].name};return null}
 function renderAnn(hot=-1){const box=$('annList');if(!box||!B)return;const s=selLabel();$('annSel').textContent=s?'Nota em: '+s.t:'Selecione um pino ou componente na placa para anotar.';$('annAdd').disabled=!s;

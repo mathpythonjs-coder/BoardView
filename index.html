@@ -239,11 +239,47 @@ body.dark .bchip,body.dark .seg button[aria-pressed=true],body.dark .btn,body.da
 #fsBtn{width:40px;height:40px}
 @media(max-width:1180px){.top{height:auto;flex-wrap:wrap;padding:8px 10px}.tb{margin:0;flex-wrap:wrap;order:3;width:100%}.hr{margin-left:auto}}
 @media(max-width:620px){.bchip{max-width:150px}.search input{width:140px}.hr .btn{padding:8px 9px}}
+
+/* extras */
+.vwrap{position:relative}
+#viewPop{position:absolute;right:0;top:46px;z-index:60;width:320px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px;font-size:14px}
+#viewPop h4{margin:4px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#viewPop label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+#viewPop label kbd{margin-left:auto}
+kbd{font:600 11px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--bg);color:var(--ink)}
+.keys{margin:0;padding-left:16px;line-height:1.75;font-size:13px}
+.cred{font-size:11px;color:var(--mute);margin:10px 0 0}
+#bvToast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#16212c;color:#fff;padding:7px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+#bvToast.show{opacity:.92}
+.h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.rchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:6px 12px;font-size:13px;cursor:pointer;text-align:left;max-width:100%}.rchip[aria-pressed=true]{border-color:var(--sel,#1f7fb8);color:var(--sel,#1f7fb8);font-weight:600}
+.ms{display:flex;gap:8px;align-items:center;margin:5px 0}.ms i{width:14px;height:14px;border-radius:50%;background:var(--k);flex:none}
+.ms input,.lsq,#annIn{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:15px;color:var(--ink)}
+.ms small{font-size:11px;color:var(--mute);white-space:nowrap}
+.lsq{width:100%;box-sizing:border-box}
+.lsbox{max-height:48vh;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px}
+.lsbox button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 10px;cursor:pointer;text-align:left;color:var(--ink);border-left:4px solid var(--k,transparent)}
+.lsbox button:hover{background:var(--bg)}.lsbox b{font-family:var(--mono);font-size:13px}.lsbox small{color:var(--mute);font-size:12px}
+.annsel{font-weight:600;margin:8px 0 6px}#annIn{width:100%;box-sizing:border-box;resize:vertical}
+.annl{list-style:none;padding:0;margin:10px 0}.annl li{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.annl li.hot{border-color:#f5c400;background:rgba(245,196,0,.1)}.annl span{flex:1;font-size:14px}
+.annl .lk{border:0;background:none;cursor:pointer;font:600 13px var(--mono);color:var(--sel,#1f7fb8);white-space:nowrap;padding:0}.annl .lk b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f5c400;color:#3a2f00;margin-right:4px}
+.annl .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute);line-height:1}
+.ck{display:flex;gap:6px;align-items:center;margin:8px 0;font-size:14px}.rg{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;margin:6px 0}.rg input{width:60%}
+#results .dym{margin:6px 10px;font-size:12px;color:var(--mute)}
+#pdfWin{position:absolute;left:16px;top:16px;width:min(680px,58vw);height:min(560px,70vh);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.22);display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:300px;min-height:220px}
+#pdfWin[hidden]{display:none}
+#pdfHead{display:flex;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);cursor:move;flex-wrap:wrap}
+#pdfHead .ib{width:30px;height:30px;font-size:16px}#pdfHead span{font:600 12px var(--mono);min-width:44px;text-align:center}
+#pdfQ{flex:1;min-width:90px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:14px;color:var(--ink)}
+#pdfScroll{flex:1;overflow:auto;background:#7d8790}.pdfin{position:relative;margin:8px auto;width:max-content}#pdfCv{display:block;background:#fff}
+#pdfHl{position:absolute;left:0;top:0;pointer-events:none}#pdfHl i{position:absolute;border:2px solid #f08c00;background:rgba(255,212,59,.35);border-radius:3px}#pdfHl i.cur{border-color:#d6336c;background:rgba(214,51,108,.25);box-shadow:0 0 0 3px rgba(214,51,108,.3)}
+@media(max-width:620px){#viewPop{position:fixed;left:8px;right:8px;width:auto;top:60px}#pdfWin{left:4px;right:4px;width:auto}}
 </style>
 <header class="top">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f7fb8" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5" fill="#1f7fb8"/><circle cx="16" cy="14" r="1.5" fill="#0a9d58" stroke="#0a9d58"/><path d="M9.5 10H12l2.5 4"/></svg>Boardview Lab</div>
   <button class="bchip" id="openB" title="Abrir outra placa da biblioteca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2"/></svg><span id="bname">Carregando…</span><b>Abrir placa</b></button>
-  <label class="btn file imp" title="Importar boardview (.cad, .brd, .bdv, .tvw)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Importar<input id="fileIn2" type="file" accept=".cad,.brd,.bdv,.tvw,.txt,.CAD,.BRD,.BDV,.TVW"></label>
+  <label class="btn file imp" title="Importar boardview (.cad, .brd, .bdv, .tvw, .pcb XZZ, .bvr, .asc, .cst)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Importar<input id="fileIn2" type="file" accept=".cad,.brd,.bdv,.tvw,.pcb,.bvr,.asc,.cst,.txt,.CAD,.BRD,.BDV,.TVW,.PCB,.BVR,.ASC,.CST"></label>
   <div class="tb">
     <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="G1, C378, NVVDD…" autocomplete="off" aria-label="Buscar componente ou rede"><div id="results" role="listbox"></div></div>
     <div class="seg" role="group" aria-label="Lado"><button id="s-top" aria-pressed="false">Superior</button><button id="s-both" aria-pressed="true">Ambas</button><button id="s-bot" aria-pressed="false">Inferior</button></div>
@@ -252,7 +288,7 @@ body.dark .bchip,body.dark .seg button[aria-pressed=true],body.dark .btn,body.da
     <button class="ib" id="fitB" title="Enquadrar placa" aria-label="Enquadrar placa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     <div class="seg" role="group" aria-label="Modo" hidden><button id="m-2d" aria-pressed="true">2D</button><button id="m-3d" aria-pressed="false">3D</button><button id="m-xr" aria-pressed="false">Raio-X</button></div>
   </div>
-  <div class="hr"><button class="ib" id="themeB" title="Modo escuro" aria-label="Alternar modo escuro" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="ib" id="fsBtn" title="Tela cheia" aria-label="Tela cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M14 8h3v3M10 14H7v-3"/></svg></button><button class="btn" id="pBtn" aria-pressed="false">Ferramentas</button></div>
+  <div class="hr"><div class="vwrap"><button class="ib" id="viewB" title="Ver: pinos, nomes, teia, espelhar e atalhos" aria-label="Opções de visualização"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div id="viewPop" hidden><h4>Mostrar</h4><label><input type="checkbox" data-vw="pins"> Pinos <kbd>P</kbd></label><label><input type="checkbox" data-vw="names"> Nomes das peças <kbd>N</kbd></label><label><input type="checkbox" data-vw="pnames"> Nomes dos pinos (com zoom) <kbd>K</kbd></label><label><input type="checkbox" data-vw="web"> Teia da rede (liga o pino às outras pontas) <kbd>L</kbd></label><label><input type="checkbox" id="vwMir"> Espelhar placa <kbd>M</kbd></label><button class="btn" id="vwFlip" style="width:100%;margin:6px 0 10px">Virar lado (superior ⇄ inferior) <kbd>Espaço</kbd></button><h4>Atalhos</h4><ul class="keys"><li><kbd>/</kbd> ou <kbd>Ctrl+F</kbd> buscar</li><li><kbd>Esc</kbd> limpar seleção</li><li><kbd>W A S D</kbd> ou setas: mover</li><li><kbd>+</kbd> <kbd>-</kbd> zoom</li><li><kbd>R</kbd> ou <kbd>.</kbd> girar · <kbd>,</kbd> girar ao contrário</li><li><kbd>X</kbd> centralizar no selecionado</li><li><kbd>F</kbd> enquadrar placa</li><li><kbd>1</kbd>–<kbd>6</kbd> abas: Sequência, Medir, Agente, Listas, Notas, Esquema</li></ul><p class="cred">Leitores XZZ/BVR/ASC/CST e ideias de visualização portados do OpenBoardView (licença MIT).</p></div></div><button class="ib" id="themeB" title="Modo escuro" aria-label="Alternar modo escuro" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="ib" id="fsBtn" title="Tela cheia" aria-label="Tela cheia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M14 8h3v3M10 14H7v-3"/></svg></button><button class="btn" id="pBtn" aria-pressed="false">Ferramentas</button></div>
 </header>
 
 <style>
@@ -363,10 +399,11 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
       <div class="libh"><h2 id="libT">Abrir placa de vídeo</h2><button class="ib" id="libX" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <input id="libQ" type="search" placeholder="Filtrar por modelo, ex.: 1660, RX 580, MSI…" aria-label="Filtrar placas">
       <div id="libList"></div>
-      <div class="libadd"><label class="btn file">Adicionar boardview<input id="fileIn" type="file" accept=".cad,.brd,.bdv,.tvw,.txt,.CAD,.BRD,.BDV,.TVW"></label><span id="libMsg">Aceita .cad (GenCAD), .brd (TEST_LINK e BRD2), .bdv e .tvw. Fica salvo na sua biblioteca. Também dá para arrastar o arquivo para a tela.</span></div>
+      <div class="libadd"><label class="btn file">Adicionar boardview<input id="fileIn" type="file" accept=".cad,.brd,.bdv,.tvw,.pcb,.bvr,.asc,.cst,.txt,.CAD,.BRD,.BDV,.TVW,.PCB,.BVR,.ASC,.CST"></label><span id="libMsg">Aceita .cad (GenCAD), .brd (TEST_LINK e BRD2), .bdv e .tvw. Fica salvo na sua biblioteca. Também dá para arrastar o arquivo para a tela.</span></div>
     </div>
   </div>
-  <div id="drop" hidden><div>Solte o boardview aqui<br><small>.cad · .brd · .bdv · .tvw</small></div></div>
+  <div id="pdfWin" hidden><div id="pdfHead"><b>Esquema</b><button class="ib" id="pdfPgL" aria-label="Página anterior">‹</button><span id="pdfPg">–</span><button class="ib" id="pdfPgR" aria-label="Próxima página">›</button><input id="pdfQ" placeholder="Buscar no PDF" autocomplete="off"><button class="ib" id="pdfGo" aria-label="Buscar">⌕</button><button class="ib" id="pdfPrev" aria-label="Ocorrência anterior">↑</button><button class="ib" id="pdfNext" aria-label="Próxima ocorrência">↓</button><button class="ib" id="pdfZo" aria-label="Diminuir">−</button><button class="ib" id="pdfZi" aria-label="Aumentar">+</button><button class="ib" id="pdfX" aria-label="Fechar">×</button></div><div id="pdfScroll"><div class="pdfin"><canvas id="pdfCv"></canvas><div id="pdfHl"></div></div></div></div>
+  <div id="drop" hidden><div>Solte o boardview aqui<br><small>.cad · .brd · .bdv · .tvw · .pcb (XZZ) · .bvr · .asc · .cst</small></div></div>
   <div id="tip"></div>
   <div class="status"><span id="st-c">—</span><span id="st-xy">X: — Y: —</span><span id="st-z">Zoom: —</span><span id="mstat"></span></div>
   <div class="legend" id="legend"></div>
@@ -508,6 +545,9 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
         <button role="tab" id="t-st" aria-selected="false">Estudo</button>
         <button role="tab" id="t-nb" aria-selected="false">Caderno</button>
         <button role="tab" id="t-ln" aria-selected="false">Linhas</button>
+        <button role="tab" id="t-ls" aria-selected="false">Listas</button>
+        <button role="tab" id="t-an" aria-selected="false">Notas</button>
+        <button role="tab" id="t-sc" aria-selected="false">Esquema</button>
       </div>
       <button class="ib" id="dX" aria-label="Fechar painel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
@@ -587,6 +627,41 @@ label.file{position:relative;overflow:hidden}label.file input{position:absolute;
         <ol id="nbList"></ol>
       </div>
       <div class="pane" id="p-sq" role="tabpanel" hidden><div id="seqBox"></div></div>
+      <div class="pane" id="p-ls" role="tabpanel" hidden>
+        <h4 class="h4">Placas recentes</h4><div id="recBox" class="chips"></div>
+        <h4 class="h4">Busca múltipla (até 3 cores ao mesmo tempo)</h4>
+        <div class="ms"><i style="--k:#e8590c"></i><input id="msQ0" placeholder="Ex.: +3V3" autocomplete="off"><small id="msS0"></small></div>
+        <div class="ms"><i style="--k:#7048e8"></i><input id="msQ1" placeholder="Ex.: PU1" autocomplete="off"><small id="msS1"></small></div>
+        <div class="ms"><i style="--k:#0ca678"></i><input id="msQ2" placeholder="Ex.: NVVDD" autocomplete="off"><small id="msS2"></small></div>
+        <button class="btn" id="msClr" style="margin:4px 0 12px">Limpar buscas</button>
+        <h4 class="h4">Lista completa</h4>
+        <div class="seg" id="lsSeg" style="margin-bottom:6px"><button data-k="c" aria-pressed="true">Peças</button><button data-k="n" aria-pressed="false">Redes</button></div>
+        <input id="lsQ" class="lsq" placeholder="Filtrar (nome ou valor)…" autocomplete="off"><small id="lsCount" class="sub"></small>
+        <div id="lsBox" class="lsbox"></div>
+      </div>
+      <div class="pane" id="p-an" role="tabpanel" hidden>
+        <p class="sub">Notas ficam presas no pino ou componente e aparecem na placa (alfinete amarelo). Ficam salvas neste navegador, por placa.</p>
+        <p id="annSel" class="annsel"></p>
+        <textarea id="annIn" rows="2" placeholder="Ex.: 0,45 V no diodo (bom). Trocado em 12/2026."></textarea>
+        <button class="btn" id="annAdd" style="width:100%;margin-top:6px">Adicionar nota</button>
+        <ol id="annList" class="annl"></ol>
+      </div>
+      <div class="pane" id="p-sc" role="tabpanel" hidden>
+        <h4 class="h4">Esquemático (PDF)</h4>
+        <p class="sub">Abra o PDF do esquema. Ao clicar numa peça ou rede na placa, ele procura o nome no PDF e marca onde aparece.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><label class="btn file">Abrir PDF<input id="pdfIn" type="file" accept=".pdf,application/pdf"></label><button class="btn" id="pdfShow">Mostrar janela</button><button class="btn" id="pdfDel">Remover</button></div>
+        <label class="ck"><input type="checkbox" id="pdfFol" checked> Seguir a seleção da placa</label>
+        <p id="pdfSt" class="sub">Nenhum esquemático aberto para esta placa.</p>
+        <h4 class="h4">Foto da placa no fundo</h4>
+        <p class="sub">Coloque uma foto da placa por baixo do desenho para comparar com a peça real.</p>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="phSide"><option value="0">Lado superior</option><option value="1">Lado inferior</option></select><label class="btn file">Escolher foto<input id="phIn" type="file" accept="image/*"></label><button class="btn" id="phDel" hidden>Remover</button></div>
+        <p id="phSt" class="sub"></p>
+        <label class="rg">Transparência <input type="range" id="phOp" min="0" max="1" step="0.05"></label>
+        <label class="rg">Tamanho <input type="range" id="phSc" min="0.5" max="2" step="0.01"></label>
+        <label class="rg">Mover ↔ <input type="range" id="phDx" min="-0.5" max="0.5" step="0.005"></label>
+        <label class="rg">Mover ↕ <input type="range" id="phDy" min="-0.5" max="0.5" step="0.005"></label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="phRot">Girar 90°</button><label class="ck"><input type="checkbox" id="phMir"> Espelhar foto</label><label class="ck"><input type="checkbox" id="phOn" checked> Mostrar</label><button class="btn" id="phRst">Reiniciar ajuste</button></div>
+      </div>
       <div class="pane" id="p-ln" role="tabpanel" hidden>
         <p class="sub">Redes de energia encontradas no arquivo, da maior para a menor. Clique para destacar na placa.</p>
         <div id="rails"></div>
@@ -606,7 +681,7 @@ window.__ok=true;
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
+// PARSER-START
 function parseGenCAD(text,boardName){
  const L=text.split(/\r?\n/),sec={};
  for(let k=0;k<L.length;k++){const l=L[k];if(l.charCodeAt(0)===36){const n=l.trim().slice(1);if(n.startsWith('END')){if(sec[n.slice(3)])sec[n.slice(3)].e=k}else sec[n]={s:k+1,e:k+1}}}
@@ -735,16 +810,109 @@ function parseTVW(u,name){const dv=new DataView(u.buffer,u.byteOffset,u.byteLeng
  const order=opins.map((p,i)=>i).sort((a,b)=>opins[a].part-opins[b].part||a-b);order.forEach((pi,kk)=>{Bd.P.w[kk]=Math.max(3,opins[pi].pw);Bd.P.h[kk]=Math.max(3,opins[pi].ph)});
  Bd.comps.forEach((c,ci)=>{const b=oparts[ci]&&oparts[ci].bb;if(!b)return;c.lw=b[2]-b[0];c.lh=b[3]-b[1];c.cx=c.x=(b[0]+b[2])/2;c.cy=c.y=(b[1]+b[3])/2});
  return Bd}
-function parseAny(bytes,name){const dec=u=>new TextDecoder('latin1').decode(u);const head=dec(bytes.subarray(0,Math.min(bytes.length,4096)));
+// DES-ECB (decrypt/encrypt) em JS puro — usado pelo leitor XZZ .pcb
+const DES=(()=>{const PC1=[57,49,41,33,25,17,9,1,58,50,42,34,26,18,10,2,59,51,43,35,27,19,11,3,60,52,44,36,63,55,47,39,31,23,15,7,62,54,46,38,30,22,14,6,61,53,45,37,29,21,13,5,28,20,12,4],
+PC2=[14,17,11,24,1,5,3,28,15,6,21,10,23,19,12,4,26,8,16,7,27,20,13,2,41,52,31,37,47,55,30,40,51,45,33,48,44,49,39,56,34,53,46,42,50,36,29,32],
+SH=[1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1],
+IP=[58,50,42,34,26,18,10,2,60,52,44,36,28,20,12,4,62,54,46,38,30,22,14,6,64,56,48,40,32,24,16,8,57,49,41,33,25,17,9,1,59,51,43,35,27,19,11,3,61,53,45,37,29,21,13,5,63,55,47,39,31,23,15,7],
+FP=[40,8,48,16,56,24,64,32,39,7,47,15,55,23,63,31,38,6,46,14,54,22,62,30,37,5,45,13,53,21,61,29,36,4,44,12,52,20,60,28,35,3,43,11,51,19,59,27,34,2,42,10,50,18,58,26,33,1,41,9,49,17,57,25],
+E=[32,1,2,3,4,5,4,5,6,7,8,9,8,9,10,11,12,13,12,13,14,15,16,17,16,17,18,19,20,21,20,21,22,23,24,25,24,25,26,27,28,29,28,29,30,31,32,1],
+P=[16,7,20,21,29,12,28,17,1,15,23,26,5,18,31,10,2,8,24,14,32,27,3,9,19,13,30,6,22,11,4,25],
+S=[[14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7,0,15,7,4,14,2,13,1,10,6,12,11,9,5,3,8,4,1,14,8,13,6,2,11,15,12,9,7,3,10,5,0,15,12,8,2,4,9,1,7,5,11,3,14,10,0,6,13],
+[15,1,8,14,6,11,3,4,9,7,2,13,12,0,5,10,3,13,4,7,15,2,8,14,12,0,1,10,6,9,11,5,0,14,7,11,10,4,13,1,5,8,12,6,9,3,2,15,13,8,10,1,3,15,4,2,11,6,7,12,0,5,14,9],
+[10,0,9,14,6,3,15,5,1,13,12,7,11,4,2,8,13,7,0,9,3,4,6,10,2,8,5,14,12,11,15,1,13,6,4,9,8,15,3,0,11,1,2,12,5,10,14,7,1,10,13,0,6,9,8,7,4,15,14,3,11,5,2,12],
+[7,13,14,3,0,6,9,10,1,2,8,5,11,12,4,15,13,8,11,5,6,15,0,3,4,7,2,12,1,10,14,9,10,6,9,0,12,11,7,13,15,1,3,14,5,2,8,4,3,15,0,6,10,1,13,8,9,4,5,11,12,7,2,14],
+[2,12,4,1,7,10,11,6,8,5,3,15,13,0,14,9,14,11,2,12,4,7,13,1,5,0,15,10,3,9,8,6,4,2,1,11,10,13,7,8,15,9,12,5,6,3,0,14,11,8,12,7,1,14,2,13,6,15,0,9,10,4,5,3],
+[12,1,10,15,9,2,6,8,0,13,3,4,14,7,5,11,10,15,4,2,7,12,9,5,6,1,13,14,0,11,3,8,9,14,15,5,2,8,12,3,7,0,4,10,1,13,11,6,4,3,2,12,9,5,15,10,11,14,1,7,6,0,8,13],
+[4,11,2,14,15,0,8,13,3,12,9,7,5,10,6,1,13,0,11,7,4,9,1,10,14,3,5,12,2,15,8,6,1,4,11,13,12,3,7,14,10,15,6,8,0,5,9,2,6,11,13,8,1,4,10,7,9,5,0,15,14,2,3,12],
+[13,2,8,4,6,15,11,1,10,9,3,14,5,0,12,7,1,15,13,8,10,3,7,4,12,5,6,11,0,14,9,2,7,11,4,1,9,12,14,2,0,6,10,13,15,3,5,8,2,1,14,7,4,10,8,13,15,12,9,0,3,5,6,11]];
+const bits=(b8)=>{const o=new Uint8Array(64);for(let i=0;i<64;i++)o[i]=(b8[i>>3]>>(7-(i&7)))&1;return o};
+const perm=(src,t)=>{const o=new Uint8Array(t.length);for(let i=0;i<t.length;i++)o[i]=src[t[i]-1];return o};
+function keys(k8){const k=perm(bits(k8),PC1);let C=k.slice(0,28),D=k.slice(28);const K=[];for(let r=0;r<16;r++){for(let s=0;s<SH[r];s++){C=Uint8Array.from([...C.slice(1),C[0]]);D=Uint8Array.from([...D.slice(1),D[0]])}K.push(perm(Uint8Array.from([...C,...D]),PC2))}return K}
+// pré-calcula tabelas S+P por posição (rápido)
+const SP=S.map((box,si)=>{const t=new Uint32Array(64);for(let v=0;v<64;v++){const row=((v>>4)&2)|(v&1),col=(v>>1)&15;const o=box[row*16+col];let w=0;for(let b=0;b<4;b++)if((o>>(3-b))&1){const pos=si*4+b+1;const dst=P.indexOf(pos);w|=1<<(31-dst)}t[v]=w>>>0}return t});
+function run(data,k8,dec){const K=keys(k8);const Kv=K.map(k=>{const v=[];for(let i=0;i<8;i++){let x=0;for(let j=0;j<6;j++)x=(x<<1)|k[i*6+j];v.push(x)}return v});if(dec)Kv.reverse();
+ const out=new Uint8Array(data.length);const blk=new Uint8Array(8);
+ for(let o=0;o+8<=data.length;o+=8){for(let i=0;i<8;i++)blk[i]=data[o+i];const b=perm(bits(blk),IP);let L=0,R=0;for(let i=0;i<32;i++){L=(L<<1)|b[i];R=(R<<1)|b[32+i]}L>>>=0;R>>>=0;
+  for(let r=0;r<16;r++){let f=0;for(let i=0;i<8;i++){let x=0;for(let j=0;j<6;j++){const p=E[i*6+j];x=(x<<1)|((R>>>(32-p))&1)}f|=SP[i][x^Kv[r][i]]}f>>>=0;const nR=(L^f)>>>0;L=R;R=nR}
+  const pre=new Uint8Array(64);for(let i=0;i<32;i++){pre[i]=(R>>>(31-i))&1;pre[32+i]=(L>>>(31-i))&1}const fb=perm(pre,FP);for(let i=0;i<8;i++){let x=0;for(let j=0;j<8;j++)x=(x<<1)|fb[i*8+j];out[o+i]=x}}
+ for(let o=data.length-data.length%8;o<data.length;o++)out[o]=data[o];return out}
+return{dec:(d,k)=>run(d,k,true),enc:(d,k)=>run(d,k,false)}})();
+
+
+/* Formatos extras — lógica portada do OpenBoardView (licença MIT, © Chloridite e contribuidores) */
+function parseBVR1(txt,name){const L=txt.split(/\r?\n/);let blk=0;const outline=[],parts=[],pins=[];let prev=null;
+ for(let i=0;i<L.length;i++){const l=L[i].trim();if(!l)continue;if(l==='<<Layout>>'){blk=1;i++;continue}if(l==='<<Pin>>'){blk=2;i++;continue}if(l==='<<Nail>>'){blk=3;i++;continue}
+  const t=l.split(/\s+/);
+  if(blk===1){const m=l.split(/[\s,]+/);const x=parseFloat(m[0]),y=parseFloat(m[1]);if(!isNaN(x)&&!isNaN(y))outline.push({x:x*1000,y:y*1000})}
+  else if(blk===2&&t.length>=7){const pn=t[0],side=t[1]==='(T)'?0:1;if(pn!==prev){parts.push({name:pn,side});prev=pn}const x=parseFloat(t[4]),y=parseFloat(t[5]);if(!isNaN(x))pins.push({x:x*1000,y:y*1000,part:parts.length-1,net:t[7]||'',pname:t[3]})}}
+ if(!parts.length)throw new Error('Não encontrei componentes neste .bvr.');return buildBoard(name,parts,pins,outline)}
+function parseBVR3(txt,name){const L=txt.split(/\r?\n/);const parts=[],pins=[],outline=[];let part=null,pin=null,ox=0,oy=0;const segs=[];
+ const num=s=>(s.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+ for(const raw of L){const l=raw.trim();if(!l)continue;const sp=l.indexOf(' ');const k=sp<0?l:l.slice(0,sp),v=sp<0?'':l.slice(sp+1).trim();
+  if(k==='PART_NAME'){part={name:v.split(/\s+/)[0],side:0};ox=oy=0}
+  else if(k==='PART_SIDE'&&part)part.side=v[0]==='B'?1:0
+  else if(k==='PART_ORIGIN'&&part){const n=num(v);ox=Math.trunc(n[0]||0);oy=Math.trunc(n[1]||0)}
+  else if(k==='PIN_NUMBER'){pin=pin||{};pin.num=v}
+  else if(k==='PIN_NAME'){pin=pin||{};pin.pname=v}
+  else if(k==='PIN_SIDE'){pin=pin||{};pin.side=v[0]}
+  else if(k==='PIN_ORIGIN'){pin=pin||{};const n=num(v);pin.x=Math.trunc(n[0]||0)+ox;pin.y=Math.trunc(n[1]||0)+oy}
+  else if(k==='PIN_RADIUS'){pin=pin||{};pin.r=parseFloat(v)}
+  else if(k==='PIN_NET'){pin=pin||{};pin.net=v.split(/\s+/)[0]}
+  else if(l==='PIN_END'){if(pin&&part&&pin.x!=null){pins.push({x:pin.x,y:pin.y,part:parts.length,net:pin.net||'',pname:pin.num||pin.pname})}pin=null}
+  else if(l==='PART_END'){if(part)parts.push(part);part=null}
+  else if(k==='OUTLINE_POINTS'){const n=num(v);for(let i=0;i+1<n.length;i+=2)outline.push({x:Math.trunc(n[i]),y:Math.trunc(n[i+1])})}
+  else if(k==='OUTLINE_SEGMENTED'){const n=num(v);for(let i=0;i+3<n.length;i+=4)segs.push([{x:n[i],y:n[i+1]},{x:n[i+2],y:n[i+3]}])}}
+ if(!outline.length&&segs.length){/* encadeia segmentos */const s=segs.slice();let cur=s.shift();outline.push(cur[0],cur[1]);let end=cur[1];
+  while(s.length){let bi=0,bd=1e18,flip=false;s.forEach((g,i)=>{const d0=Math.abs(g[0].x-end.x)+Math.abs(g[0].y-end.y),d1=Math.abs(g[1].x-end.x)+Math.abs(g[1].y-end.y);if(d0<bd){bd=d0;bi=i;flip=false}if(d1<bd){bd=d1;bi=i;flip=true}});const g=s.splice(bi,1)[0];const a=flip?g[1]:g[0],b=flip?g[0]:g[1];if(bd>0)outline.push(a);outline.push(b);end=b}}
+ if(!parts.length)throw new Error('Não encontrei componentes neste .bvr (BVRAW 3).');return buildBoard(name,parts,pins,outline)}
+function parseASCpins(txt,name){/* pins.asc solto (formato ASC/BDV sem cabeçalhos) */const L=txt.split(/\r?\n/);const parts=[],pins=[];
+ for(const raw of L){const l=raw.trim();if(!l)continue;if(l.startsWith('Part')){const u=l.slice(4).trim().split(/\s+/);parts.push({name:u[0],side:u[1]==='(T)'?0:1})}else if(parts.length){const t=l.split(/\s+/);const x=parseFloat(t[2]),y=parseFloat(t[3]);if(!isNaN(x)&&!isNaN(y))pins.push({x:x*1000,y:y*1000,part:parts.length-1,net:t[5]||'',pname:t[1]})}}
+ if(!parts.length)throw new Error('Não encontrei componentes neste .asc (use o pins.asc).');return buildBoard(name,parts,pins,[])}
+function parseCST(u,name){const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let p=0;const S16=()=>{const v=dv.getInt16(p,true);p+=2;return v},U8=()=>u[p++],str=n=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(u[p+i]);p+=n;return s};
+ const np=S16();p+=4;const sl=S16();str(sl);const parts=[];
+ for(let i=0;i<np;i++){const l=U8();const nm=str(l);p+=4;const layer=U8();parts.push({name:nm,side:layer===1?1:0});p+=6}
+ p-=2;const nn=S16();const nets=[];for(let i=0;i<nn;i++){const l=U8();nets.push(str(l))}
+ parts.push({name:'...',side:0});const dummy=parts.length-1;
+ let q=p;while(q<u.length-4&&!(u[q]===67&&u[q+1]===80&&u[q+2]===97&&u[q+3]===100))q++;if(q>=u.length-4)throw new Error('CST sem seção de pinos.');p=q-8;
+ const npin=S16();p+=10;const pins=[];for(let i=0;i<npin&&p+14<=u.length;i++){const pid=S16();S16();const ni=S16();const x=S16(),y=S16();S16();p+=4;pins.push({x,y,part:pid>=0&&pid<dummy?pid:dummy,net:nets[ni]||''})}
+ return buildBoard(name,parts,pins,[])}
+function parseXZZ(u0,name,keyHex){const u=new Uint8Array(u0);const dv=()=>new DataView(u.buffer,u.byteOffset,u.byteLength);
+ const R=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;
+ // XOR inicial até a marca v6v6555v6v6
+ if(u[0x10]!==0){const k=u[0x10];const mark=[118,54,118,54,53,53,53,118,54,118,54];let end=u.length;for(let i=0;i<u.length-11;i++){let ok=true;for(let j=0;j<11;j++)if(u[i+j]!==mark[j]){ok=false;break}if(ok){end=i;break}}for(let i=0;i<end;i++)u[i]^=k}
+ if(String.fromCharCode(...u.subarray(0,6))!=='XZZPCB')throw new Error('Arquivo .pcb que não é XZZ.');
+ const kh=String(keyHex||'').replace(/^0x/i,'').replace(/[^0-9a-f]/gi,'');if(kh.length!==16)throw new Error('XZZ_KEY');
+ const key=Uint8Array.from(kh.match(/../g).map(h=>parseInt(h,16)));
+ const SC=10000;const mainS=R(u,0x20)+0x20,netS=R(u,0x28)+0x20;const mainSize=R(u,mainS),netSize=R(u,netS);
+ const nd={};{let c=netS+4;const e=netS+4+netSize;while(c<e){const sz=R(u,c),idx=R(u,c+4);let s='';for(let i=0;i<sz-8;i++)s+=String.fromCharCode(u[c+8+i]);nd[idx]=s;c+=sz}}
+ const parts=[],pins=[],seg=[];let c=mainS+4;const end=mainS+4+mainSize;let bad=0;
+ while(c<end){const t=u[c];const sz=R(u,c+1);const b=u.subarray(c+5,c+5+sz);c+=5+sz;
+  if(t===0x05){const layer=R(b,0);if(layer===28)seg.push([R(b,4)/SC,R(b,8)/SC,R(b,12)/SC,R(b,16)/SC])}
+  else if(t===0x07){const d=DES.dec(b,key);let q=0;const psz=R(d,0);q=4+18;const gl=R(d,q);q+=4+gl;if(d[q]!==0x06){bad++;continue}q+=31;const nl=R(d,q);q+=4;let pn='';for(let i=0;i<nl;i++)pn+=String.fromCharCode(d[q+i]);q+=nl;
+   const pi=parts.length;parts.push({name:pn.trim()||('P'+pi),side:0});
+   while(q<psz+4&&q<d.length){const st=d[q];q+=1;if(st===1||st===5||st===6){q+=R(d,q)+4}else if(st===9){const bs=R(d,q);const be=q+bs+4;q+=8;const x=R(d,q)/SC;q+=4;const y=R(d,q)/SC;q+=12;const pl=R(d,q);q+=4;let pnm='';for(let i=0;i<pl;i++)pnm+=String.fromCharCode(d[q+i]);q+=pl+32;const ni=R(d,q);q=be;const nn=nd[ni];pins.push({x,y,part:pi,net:nn==='NC'?'':(nn||''),pname:pnm})}else if(st===0){}else break}}
+  else if(t===0x09){const x=R(b,4)/SC,y=R(b,8)/SC;const nl=R(b,20);let nm='';for(let i=0;i<nl;i++)nm+=String.fromCharCode(b[24+i]);const ni=R(b,b.length-4);const pi=parts.length;parts.push({name:'TP_'+nm,side:0});const nn=nd[ni];pins.push({x,y,part:pi,net:/^(NC|UNCONNECTED)$/.test(nn||'')?'':(nn||''),pname:nm})}}
+ if(!pins.length||bad>parts.length)throw new Error('Não consegui ler as peças deste .pcb — a chave XZZ pode estar errada.');
+ let mx=Infinity,my=Infinity;seg.forEach(s=>{mx=Math.min(mx,s[0],s[2]);my=Math.min(my,s[1],s[3])});if(!isFinite(mx)){mx=0;my=0}
+ pins.forEach(p=>{p.x-=mx;p.y-=my});const outline=[];seg.forEach(s=>{outline.push({x:s[0]-mx,y:s[1]-my},{x:s[2]-mx,y:s[3]-my})});
+ return buildBoard(name,parts,pins,outline)}
+
+function parseAny(bytes,name,opts){opts=opts||{};const FN=opts.fname||name||'';const dec=u=>new TextDecoder('latin1').decode(u);const head=dec(bytes.subarray(0,Math.min(bytes.length,4096)));
  if(bytes[0]===0x23&&bytes[1]===0xe2&&bytes[2]===0x63&&bytes[3]===0x28)return parseBRD(dec(decodeBRDbytes(bytes)),name);
  if(/O95w-28ps49m/.test(head))return parseTVW(bytes,name);
+ if(/^XZZPCB/.test(head)||(bytes[0x10]&&String.fromCharCode(...[0,1,2,3,4,5].map(i=>bytes[i]^bytes[0x10]))==='XZZPCB'))return parseXZZ(bytes,name,opts.xzzKey);
+ if(/BVRAW_FORMAT_3/.test(head))return parseBVR3(dec(bytes),name);
+ if(/BVRAW_FORMAT_1/.test(head))return parseBVR1(dec(bytes),name);
+ if(/\.cst$/i.test(FN)&&bytes.length>16)return parseCST(bytes,name);
  const txt=dec(bytes);
  if(/\$HEADER/.test(head)&&/GENCAD/i.test(head)||/\$COMPONENTS/.test(txt.slice(0,2e6))&&/\$SIGNALS/.test(txt))return parseGenCAD(txt,name);
  if(txt.includes('str_length:')&&txt.includes('var_data:'))return parseBRD(txt,name);
  if(txt.includes('BRDOUT:')&&txt.includes('NETS:'))return parseBRD2(txt,name);
  if(txt.includes('<<format.asc>>')&&txt.includes('<<pins.asc>>'))return parseBDVtext(txt,name);
  const d=dec(decodeBDVbytes(bytes));if(d.includes('<<pins.asc>>'))return parseBDVtext(d,name);
- throw new Error('Formato não reconhecido. Aceito .cad (GenCAD), .brd (TEST_LINK/BRD2), .bdv e .tvw. Outros formatos: me mande no chat.')}
+ if(/\.asc$/i.test(FN)||/^\s*Part\s+\S+\s+\((T|B)\)/m.test(txt.slice(0,20000)))return parseASCpins(txt,name);
+ throw new Error('Formato não reconhecido. Aceito .cad (GenCAD), .brd (TEST_LINK/BRD2), .bdv, .tvw, .pcb (XZZ), .bvr, .asc e .cst. Outros formatos: me mande no chat.')}
 
 function hydrate(j,name){const comps=j.comps.map(a=>({name:a[0],dev:a[1],side:a[2],x:a[3],y:a[4],rot:a[5],shape:a[6],p0:a[7],p1:a[8],lw:a[9],lh:a[10],cx:a[11],cy:a[12]}));
  const cIdx={},nIdx={};comps.forEach((c,i)=>cIdx[c.name]=i);j.nets.forEach((n,i)=>nIdx[n]=i);const netPins=j.nets.map(()=>[]);j.P.net.forEach((n,i)=>{if(n>=0)netPins[n].push(i)});const b=j.b;
@@ -829,22 +997,23 @@ function draw2d(){need=false;quick=false;const W=cv.width,H=cv.height;g2.setTran
  if(!cache)buildCache();if(selDirty)buildSel();
  const m=mat();g2.setTransform(m);const px=1/(V.s*dpr);const hi=selNet>=0||!!railHi||selComp>=0;const vb=viewBox();
  for(const sd of LAY.show){const c=cache[sd],x0=Lx(sd?B.b.x1:B.b.x0,sd),y0=Ly(B.b.y1);
-  g2.fillStyle=C2.board;g2.fillRect(x0,y0,B.w,B.h);g2.strokeStyle=C2.edge;g2.lineWidth=1.6*px;g2.strokeRect(x0,y0,B.w,B.h);
+  g2.fillStyle=C2.board;g2.fillRect(x0,y0,B.w,B.h);g2.strokeStyle=C2.edge;g2.lineWidth=1.6*px;g2.strokeRect(x0,y0,B.w,B.h);try{drawPhoto(sd,x0,y0)}catch(e){}
   g2.beginPath();for(let i=0;i<B.holes.length;i+=3){const x=Lx(B.holes[i],sd),y=Ly(B.holes[i+1]),r=Math.max(B.holes[i+2]/2,3*px);g2.moveTo(x+r,y);g2.arc(x,y,r,0,7)}g2.lineWidth=1.4*px;g2.strokeStyle=C2.outl;g2.stroke();
   g2.lineWidth=Math.max(4,1*px);g2.lineCap='round';
   if(hi||!railCols){g2.strokeStyle=hi?C2.trHi:C2.trace;g2.stroke(c.allTr)}else c.tr.forEach((p,k)=>{g2.strokeStyle=k==='SIG'?C2.trace:RAIL[k].col;g2.globalAlpha=k==='SIG'?1:.35;g2.stroke(p)});g2.globalAlpha=1;
   if(V.s*dpr>.08){g2.fillStyle=C2.via;g2.fill(c.via)}
   if(!hi&&railCols){g2.globalAlpha=.18;c.fill.forEach((p,k)=>{g2.fillStyle=RAIL[k].col;g2.fill(p)});g2.globalAlpha=1}
   g2.strokeStyle=C2.comp;g2.lineWidth=1*px;g2.stroke(c.out);
-  if(hi||!railCols){g2.fillStyle=hi?C2.padDim:C2.pad;g2.fill(c.allPads);if(!hi&&V.s*dpr>.25){g2.strokeStyle=C2.padS;g2.lineWidth=.6*px;g2.stroke(c.allPads)}}else c.pad.forEach((p,k)=>{g2.fillStyle=k==='SIG'?C2.pad:k==='GND'?C2.gnd:RAIL[k].col;g2.fill(p)});
+  if(!VW.pins){}else if(hi||!railCols){g2.fillStyle=hi?C2.padDim:C2.pad;g2.fill(c.allPads);if(!hi&&V.s*dpr>.25){g2.strokeStyle=C2.padS;g2.lineWidth=.6*px;g2.stroke(c.allPads)}}else c.pad.forEach((p,k)=>{g2.fillStyle=k==='SIG'?C2.pad:k==='GND'?C2.gnd:RAIL[k].col;g2.fill(p)});
   const s=selC&&selC[sd];
   if(s){if(selNet>=0||railHi){g2.strokeStyle=selNet>=0?(B.rail[selNet]==='GND'?'#7c9ab3':C2.sel):RAIL[railHi].col;g2.lineWidth=Math.max(6,2*px);g2.globalAlpha=.8;g2.stroke(s.tr);g2.globalAlpha=1}
    s.pads.forEach((p,col)=>{g2.fillStyle=col;g2.fill(p)})}
   if(selComp>=0&&B.comps[selComp].side===sd){const cp=B.comps[selComp];g2.beginPath();rect(g2,Lx(cp.cx,sd),Ly(cp.cy),cp.lw+12,cp.lh+12,sd?180-cp.rot:cp.rot);g2.strokeStyle=C2.sel;g2.lineWidth=2.4*px;g2.stroke()}
   g2.textAlign='center';g2.textBaseline='middle';let lastF='';
-  for(const L of c.labels){if(L.x<vb.x0-L.mx||L.x>vb.x1+L.mx||L.y<vb.y0-L.mx||L.y>vb.y1+L.mx)continue;const scr=L.mn*V.s;if(scr<16&&!(L.big&&L.mx*V.s>40))continue;
+  if(VW.names)for(const L of c.labels){if(L.x<vb.x0-L.mx||L.x>vb.x1+L.mx||L.y<vb.y0-L.mx||L.y>vb.y1+L.mx)continue;const scr=L.mn*V.s;if(scr<16&&!(L.big&&L.mx*V.s>40))continue;
    let fz=Math.min(L.mn*.42,L.lw/(L.name.length*.62),14*px*(L.big?1.4:1));if(L.big)fz=Math.max(fz,12*px);if(fz*V.s<7)continue;
-   const f=`600 ${fz.toFixed(1)}px "JetBrains Mono",monospace`;if(f!==lastF){g2.font=f;lastF=f}g2.fillStyle=selComp>=0&&B.comps[selComp]===L.cp?C2.sel:L.big?C2.big:C2.text;g2.fillText(L.name,L.x,L.y)}}
+   const f=`600 ${fz.toFixed(1)}px "JetBrains Mono",monospace`;if(f!==lastF){g2.font=f;lastF=f}g2.fillStyle=selComp>=0&&B.comps[selComp]===L.cp?C2.sel:L.big?C2.big:C2.text;txt(g2,L.name,L.x,L.y)}
+  try{drawPinNames(sd,vb,px)}catch(e){}}
  if(LAY.show.length>1){g2.setTransform(1,0,0,1,0,0);g2.font=`600 ${12*dpr}px "JetBrains Mono",monospace`;g2.fillStyle=C2.lbl;g2.textAlign='left';[[0,'SUPERIOR'],[1,'INFERIOR (espelhada)']].forEach(([sd,t])=>{const[x,y]=toScreen(LAY.o[sd],-60);g2.fillText(t,x*dpr,y*dpr)})}
  // foto para o modo rápido
  if(snap.width!==W||snap.height!==H){snap.width=W;snap.height=H}gs.setTransform(1,0,0,1,0,0);gs.drawImage(cv,0,0);snapM=m;ovNeed=true;
@@ -1540,7 +1709,7 @@ function fixStacked(B){let moved=0;B.comps.forEach(c=>{const n=c.p1-c.p0;if(n<20
  const m=new Map();for(let i=c.p0;i<c.p1;i++){const k=Math.round(B.P.x[i])+','+Math.round(B.P.y[i])+','+B.P.side[i];(m.get(k)||m.set(k,[]).get(k)).push(i)}
  m.forEach(l=>{if(l.length<2)return;const hasB=l.some(i=>B.P.name[i][0]==='B');l.forEach(i=>{if(hasB&&B.P.name[i][0]==='A'){B.P.side[i]=c.side?0:1;moved++}})})});return moved}
 async function loadText(text,name,json){ROLE_CACHE.clear();setTimeout(()=>{try{if(!$('p-sq').hidden)renderSeq()}catch(e){}},1500);$('load').style.display='grid';$('ltxt').textContent='Lendo boardview…';await new Promise(r=>setTimeout(r,30));
- try{B=json?hydrate(json,name):(text instanceof Uint8Array?parseAny(text,name):parseGenCAD(text,name))}catch(e){$('ltxt').textContent=e.message;return}
+ try{B=json?hydrate(json,name):(text instanceof Uint8Array?parseAny(text,name,PARSE_OPTS):parseGenCAD(text,name))}catch(e){if(e.message==='XZZ_KEY'&&PARSE_OPTS){$('load').style.display='none';const k=askXZZ();if(k){PARSE_OPTS.xzzKey=k;return loadText(text,name,json)}$('load').style.display='grid';$('ltxt').textContent='Arquivo XZZ (.pcb) precisa da chave DES de 16 dígitos hex para abrir.';return}$('ltxt').textContent=e.message;if(/chave XZZ/.test(e.message)){try{localStorage.removeItem('bvlab:xzzkey')}catch(_){}}return}
  B.stackFix=fixStacked(B);B.rail=B.nets.map(railOf);cache=null;selDirty=true;snapM=null;B.comps.forEach(c=>{c.rail=null;if(c.p1-c.p0>8||c.p1===c.p0)return;const k={};for(let i=c.p0;i<c.p1;i++){const n=B.P.net[i];if(n<0)continue;const r=B.rail[n];if(r!=='SIG'&&r!=='GND')k[r]=(k[r]||0)+1}const best=Object.entries(k).sort((a,b)=>b[1]-a[1])[0];if(best)c.rail=best[0]});selNet=selComp=probePin=hoverPin=-1;railHi=null;hist=[];M={};buildGrid();
  $('bname').textContent=name;$('bname').title=name;$('st-c').textContent=`${B.comps.length} Comp.  ${B.P.x.length} Pinos  ${B.nets.length} Redes`;
  const gp=B.netPins[B.nIdx.GND]||[];let bx=1e9,best=-1;gp.forEach(i=>{if(B.P.side[i]===0&&B.P.x[i]<bx){bx=B.P.x[i];best=i}});if(best>=0)$('pblk').textContent=`GND (${B.comps[B.P.comp[best]].name}.${B.P.name[best]})`;
@@ -1577,7 +1746,10 @@ $('libList').addEventListener('click',async e=>{const d=e.target.closest('[data-
  const c=e.target.closest('.bcard');if(!c)return;const id=c.dataset.id,mine=c.dataset.m==='1';const b=(mine?MINE:LIB).find(x=>x.id===id);if(!b)return;$('lib').hidden=true;openBoard(b,mine)});
 async function openBoard(b,mine){try{$('load').style.display='grid';let t;if(mine&&b.local){const v=await idb.get(b.id);t=v.data}else if(!mine&&EMB&&EMB.boards[b.id]){t=EMB.boards[b.id]}else{const url=mine?'/_blob/'+b.asset:b.file;t=await fetchBoard(url,mine?0:b.parts)}if(typeof t!=='string')t=JSON.stringify(t);curId=b.id;try{localStorage.setItem('bvlab:last',JSON.stringify({id:b.id,mine:!!mine}))}catch(e){}
   await loadText(null,b.name+(b.gpu?' · '+b.gpu:''),JSON.parse(t))}catch(e){$('ltxt').textContent='Não consegui abrir essa placa ('+e.message+').'}}
-async function importFile(f){if(!f)return;$('lib').hidden=true;
+let PARSE_OPTS=null;
+function askXZZ(){let k='';try{k=localStorage.getItem('bvlab:xzzkey')||''}catch(e){}if(k&&!PARSE_OPTS.triedSaved){PARSE_OPTS.triedSaved=1;return k}
+ const v=prompt('Este .pcb é do formato XZZ e vem criptografado.\nCole a chave DES (16 dígitos hex, ex: 0x1A2B3C4D5E6F7A8B).\nEla fica salva só neste navegador.',k);if(!v)return null;const c=v.trim();if(!/^(0x)?[0-9a-f]{16}$/i.test(c)){alert('Chave inválida: precisa ter 16 dígitos hexadecimais.');return null}try{localStorage.setItem('bvlab:xzzkey',c)}catch(e){}return c}
+async function importFile(f){if(!f)return;$('lib').hidden=true;PARSE_OPTS={fname:f.name};
  const name=f.name.replace(/\.[A-Za-z0-9]+$/,'').replace(/[_]+/g,' ').trim();const bytes=new Uint8Array(await f.arrayBuffer());
  await loadText(bytes,name);if(!B||B.name!==name)return;
  try{const as=await window.claude?.use?.('assets');if(!as||!store.db){try{const id='L'+Date.now();const row={name,gpu:'',comps:B.comps.length,nets:B.nets.length,t:Date.now(),data:JSON.stringify(toCompact(B))};await idb.put(id,row);MINE.unshift({id,name,gpu:'',comps:row.comps,nets:row.nets,t:row.t,local:1});curId=id;try{localStorage.setItem('bvlab:last',JSON.stringify({id,mine:true}))}catch(e){}$('mstat').textContent='salva neste computador';renderLib()}catch(e){$('mstat').textContent='aberta (não salva na biblioteca)'}return}
@@ -1591,6 +1763,159 @@ stage.addEventListener('dragleave',e=>{if(e.target===$('drop'))$('drop').hidden=
 stage.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;const f=e.dataTransfer?.files?.[0];if(f)importFile(f)});
 
 new ResizeObserver(()=>{resize2d();resize3()}).observe(stage);resize2d();
+/* =========================================================
+   EXTRAS — inspirados no OpenBoardView (MIT): teia da rede, mostrar/esconder,
+   atalhos, notas na placa, listas, busca múltipla, recentes, esquemático PDF e foto de fundo
+   ========================================================= */
+const VW=(()=>{const d={web:1,pins:1,names:1,pnames:0};try{return{...d,...JSON.parse(localStorage.getItem('bvlab:view')||'{}')}}catch(e){return d}})();V.mir=0;
+function saveVW(){try{localStorage.setItem('bvlab:view',JSON.stringify(VW))}catch(e){}syncView()}
+function syncView(){document.querySelectorAll('#viewPop [data-vw]').forEach(i=>i.checked=!!VW[i.dataset.vw]);const m=$('vwMir');if(m)m.checked=!!V.mir}
+function setVW(k,v){VW[k]=v===undefined?!VW[k]:v;VW[k]=VW[k]?1:0;cache=null;need=true;ovNeed=true;saveVW();toast((({web:'Teia da rede',pins:'Pinos',names:'Nomes das peças',pnames:'Nomes dos pinos'})[k])+(VW[k]?' ligado':' desligado'))}
+function toast(t){let el=$('bvToast');if(!el){el=document.createElement('div');el.id='bvToast';stage.appendChild(el)}el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1400)}
+/* espelhar: matriz com escala -1 no X */
+matOf=function(v){const m=new DOMMatrix();m.translateSelf(v.ox*dpr,v.oy*dpr);m.scaleSelf(v.s*dpr,v.s*dpr);m.rotateSelf(v.rot);if(v.mir)m.scaleSelf(-1,1);m.translateSelf(-LAY.W/2,-LAY.H/2);return m};
+function flipSide(){V.sides=V.sides==='top'?'bottom':V.sides==='bottom'?'top':'top';syncSides();fit2d();toast(V.sides==='top'?'Lado superior':'Lado inferior')}
+function setMir(v){V.mir=v===undefined?!V.mir:v;V.mir=V.mir?1:0;fit2d();syncView();toast(V.mir?'Espelhado':'Normal')}
+/* texto legível mesmo espelhado */
+function txt(ctx,s,x,y){if(!V.mir){ctx.fillText(s,x,y);return}ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.fillText(s,0,0);ctx.restore()}
+/* nomes dos pinos (zoom alto) */
+function drawPinNames(sd,vb,px){if(!VW.pnames)return;const big=V.s*dpr;if(big<.35)return;g2.textAlign='center';g2.textBaseline='middle';let lf='';
+ for(let i=0;i<B.P.x.length;i++){if(B.P.side[i]!==sd)continue;const x=Lx(B.P.x[i],sd),y=Ly(B.P.y[i]);if(x<vb.x0||x>vb.x1||y<vb.y0||y>vb.y1)continue;const w=Math.min(B.P.w[i],B.P.h[i]);if(w*V.s<13)continue;
+  const nm=B.P.name[i];const fz=Math.min(w*.55,w*1.6/Math.max(1,nm.length));if(fz*V.s<6)continue;const f=`600 ${fz.toFixed(1)}px "JetBrains Mono",monospace`;if(f!==lf){g2.font=f;lf=f}g2.fillStyle='#10202c';txt(g2,nm,x,y)}}
+/* teia da rede + busca múltipla + notas (camada de cima) */
+const MS=[{q:'',col:'#e8590c',hit:null},{q:'',col:'#7048e8',hit:null},{q:'',col:'#0ca678',hit:null}];
+function pinScr(i){return toScreen(Lx(B.P.x[i],B.P.side[i]),Ly(B.P.y[i]))}
+function drawWeb(){if(!VW.web||probePin<0)return;const n=B.P.net[probePin];if(n<0||B.rail[n]==='GND')return;const ps=B.netPins[n];if(!ps||ps.length>800)return;
+ go.setTransform(dpr,0,0,dpr,0,0);const[x0,y0]=pinScr(probePin);go.lineWidth=1.3;go.strokeStyle=document.body.classList.contains('dark')?'rgba(255,214,102,.75)':'rgba(214,51,108,.7)';go.beginPath();
+ for(const i of ps){if(i===probePin||!LAY.show.includes(B.P.side[i]))continue;const[x,y]=pinScr(i);go.moveTo(x0,y0);go.lineTo(x,y)}go.stroke();
+ go.fillStyle=go.strokeStyle;for(const i of ps){if(!LAY.show.includes(B.P.side[i]))continue;const[x,y]=pinScr(i);go.beginPath();go.arc(x,y,2.6,0,7);go.fill()}}
+function compBox(c){const r90=((c.rot||0)%180+180)%180===90;const w=(r90?c.lh:c.lw)||20,h=(r90?c.lw:c.lh)||20;const pts=[[c.cx-w/2,c.cy-h/2],[c.cx+w/2,c.cy-h/2],[c.cx+w/2,c.cy+h/2],[c.cx-w/2,c.cy+h/2]].map(([x,y])=>toScreen(Lx(x,c.side),Ly(y)));
+ return[Math.min(...pts.map(p=>p[0]))-4,Math.min(...pts.map(p=>p[1]))-4,Math.max(...pts.map(p=>p[0]))+4,Math.max(...pts.map(p=>p[1]))+4]}
+function drawMulti(){go.setTransform(dpr,0,0,dpr,0,0);for(const m of MS){if(!m.hit)continue;go.strokeStyle=m.col;go.fillStyle=m.col;go.lineWidth=2.2;
+  for(const ci of m.hit.c){const c=B.comps[ci];if(!LAY.show.includes(c.side))continue;const[a,b,cx,d]=compBox(c);go.strokeRect(a,b,cx-a,d-b)}
+  let k=0;for(const n of m.hit.n){for(const i of B.netPins[n]){if(++k>3000)break;if(!LAY.show.includes(B.P.side[i]))continue;const[x,y]=pinScr(i);go.beginPath();go.arc(x,y,3.4,0,7);go.fill()}}}}
+let ANN=[];const annKey=()=>'bvlab:ann:'+(B?B.name:'');
+function annLoad(){ANN=[];try{ANN=JSON.parse(localStorage.getItem(annKey())||'[]')}catch(e){}ANN.forEach(annResolve);renderAnn()}
+function annSave(){try{localStorage.setItem(annKey(),JSON.stringify(ANN.map(({pi,ci,...a})=>a)))}catch(e){}renderAnn();ovNeed=true}
+function annResolve(a){a.ci=B.comps.findIndex(c=>c.name===a.comp);a.pi=-1;if(a.ci>=0&&a.pin!=null){const c=B.comps[a.ci];for(let i=c.p0;i<c.p1;i++)if(B.P.name[i]===a.pin){a.pi=i;break}}}
+function annPos(a){if(a.pi>=0)return{x:B.P.x[a.pi],y:B.P.y[a.pi],sd:B.P.side[a.pi]};if(a.ci>=0){const c=B.comps[a.ci];return{x:c.cx,y:c.cy,sd:c.side}}return{x:a.x,y:a.y,sd:a.sd||0}}
+function drawAnn(){if(!ANN.length)return;go.setTransform(dpr,0,0,dpr,0,0);go.font='700 11px ui-monospace,monospace';go.textBaseline='middle';
+ ANN.forEach((a,k)=>{const p=annPos(a);if(!LAY.show.includes(p.sd))return;const[x,y]=toScreen(Lx(p.x,p.sd),Ly(p.y));a._s=[x,y];
+  go.fillStyle='#f5c400';go.strokeStyle='#5c4a00';go.lineWidth=1.2;go.beginPath();go.moveTo(x,y);go.lineTo(x-7,y-12);go.lineTo(x+7,y-12);go.closePath();go.fill();go.stroke();
+  go.beginPath();go.arc(x,y-17,9,0,7);go.fill();go.stroke();go.fillStyle='#3a2f00';go.textAlign='center';go.fillText(String(k+1),x,y-17);
+  if(V.s/fitS>2.2||a._hot){const t=a.txt.length>42?a.txt.slice(0,40)+'…':a.txt;go.textAlign='left';const tw=go.measureText(t).width+12;go.fillStyle='rgba(255,248,205,.96)';go.fillRect(x+12,y-27,tw,20);go.strokeRect(x+12,y-27,tw,20);go.fillStyle='#3a2f00';go.fillText(t,x+18,y-17)}})}
+const _drawOv=drawOv;drawOv=function(){_drawOv();if(!B||quick)return;try{drawMulti()}catch(e){}try{drawWeb()}catch(e){}try{drawAnn()}catch(e){}};
+const _click2d=click2d;click2d=function(mx,my){const hit=ANN.findIndex(a=>a._s&&Math.hypot(a._s[0]-mx,a._s[1]+17-my)<12);if(hit>=0){openD('an');renderAnn(hit);ANN.forEach((a,k)=>a._hot=k===hit);ovNeed=true;return}_click2d(mx,my)};
+function selLabel(){if(probePin>=0){const c=B.comps[B.P.comp[probePin]];return{comp:c.name,pin:B.P.name[probePin],t:c.name+'.'+B.P.name[probePin]}}if(selComp>=0)return{comp:B.comps[selComp].name,pin:null,t:B.comps[selComp].name};return null}
+function renderAnn(hot=-1){const box=$('annList');if(!box||!B)return;const s=selLabel();$('annSel').textContent=s?'Nota em: '+s.t:'Selecione um pino ou componente na placa para anotar.';$('annAdd').disabled=!s;
+ box.innerHTML=ANN.length?ANN.map((a,k)=>`<li class="${k===hot?'hot':''}"><button class="lk" data-ag="${k}"><b>${k+1}</b> ${esc(a.comp)}${a.pin!=null?'.'+esc(a.pin):''}</button><span>${esc(a.txt)}</span><button class="x" data-ad="${k}" aria-label="Apagar nota">×</button></li>`).join(''):'<p class="sub">Nenhuma nota nesta placa ainda.</p>'}
+/* listas de peças e redes */
+let LS={k:'c',q:''};
+function renderLists(){const box=$('lsBox');if(!box||!B)return;const q=LS.q.trim().toUpperCase();let rows=[],tot=0;
+ if(LS.k==='c'){B.comps.forEach((c,i)=>{if(q&&!c.name.toUpperCase().includes(q)&&!(c.dev||'').toUpperCase().includes(q))return;tot++;if(rows.length<400)rows.push(`<button data-c="${i}"><b>${esc(c.name)}</b><small>${esc((c.dev||'').slice(0,26))} · ${c.p1-c.p0}p · ${c.side?'inf':'sup'}</small></button>`)})}
+ else{B.nets.forEach((n,i)=>{if(q&&!n.toUpperCase().includes(q))return;tot++;if(rows.length<400)rows.push(`<button data-n="${i}" style="--k:${RAIL[B.rail[i]].col}"><b>${esc(n)}</b><small>${RAIL[B.rail[i]].l} · ${B.netPins[i].length}p</small></button>`)})}
+ $('lsCount').textContent=`${tot} ${LS.k==='c'?'componentes':'redes'}${tot>400?' (mostrando 400, filtre para achar)':''}`;box.innerHTML=rows.join('')||'<p class="sub">Nada encontrado.</p>';
+ document.querySelectorAll('#lsSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===LS.k))}
+function msRun(k){const m=MS[k];const s=m.q.trim().toUpperCase();if(!s||!B){m.hit=null}else{const c=[],n=[];B.comps.forEach((x,i)=>{if(x.name.toUpperCase()===s)c.push(i)});B.nets.forEach((x,i)=>{if(x.toUpperCase()===s)n.push(i)});
+  if(!c.length&&!n.length){const r=search(s,40);c.push(...r.c);if(!c.length)n.push(...r.n.slice(0,6))}m.hit={c,n}}
+ const st=$('msS'+k);if(st)st.textContent=m.hit?`${m.hit.c.length} peça(s), ${m.hit.n.length} rede(s)`:'';ovNeed=true}
+/* "você quis dizer" */
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function didYouMean(s){s=s.trim().toUpperCase();if(s.length<2)return[];const out=[];const lim=s.length<5?1:2;
+ B.comps.forEach((c,i)=>{const d=lev(s,c.name.toUpperCase());if(d<=lim)out.push({d,c:i})});B.nets.forEach((n,i)=>{const d=lev(s,n.toUpperCase());if(d<=lim)out.push({d,n:i})});return out.sort((a,b)=>a.d-b.d).slice(0,5)}
+q.addEventListener('input',()=>{if(!B||res.querySelector('button'))return;const d=didYouMean(q.value);if(!d.length){res.innerHTML='<p class="dym">Nada encontrado.</p>';res.classList.add('show');return}
+ res.innerHTML='<p class="dym">Você quis dizer:</p>'+d.map(x=>x.c!=null?`<button data-c="${x.c}"><span>${esc(B.comps[x.c].name)}</span><small>componente</small></button>`:`<button data-n="${x.n}"><span>${esc(B.nets[x.n])}</span><small>rede</small></button>`).join('');res.classList.add('show')});
+/* recentes */
+function recPush(){if(!B)return;let r=[];try{r=JSON.parse(localStorage.getItem('bvlab:recent')||'[]')}catch(e){}const it={id:curId,name:B.name};r=r.filter(x=>x.name!==it.name);r.unshift(it);r=r.slice(0,8);try{localStorage.setItem('bvlab:recent',JSON.stringify(r))}catch(e){}renderRecent()}
+function renderRecent(){const box=$('recBox');if(!box)return;let r=[];try{r=JSON.parse(localStorage.getItem('bvlab:recent')||'[]')}catch(e){}
+ box.innerHTML=r.length?r.map(x=>`<button class="rchip" data-rec="${esc(x.id||'')}" ${B&&B.name===x.name?'aria-pressed="true"':''}>${esc(x.name)}</button>`).join(''):'<span class="sub">As placas que você abrir aparecem aqui.</span>'}
+/* ---------- arquivos grandes (PDF/foto) no navegador ---------- */
+const fdb={db:null,async open(){if(this.db)return this.db;return this.db=await new Promise((res,rej)=>{const r=indexedDB.open('bvlab-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ async get(k){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('f').objectStore('f').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ async put(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+ async del(k){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
+/* foto de fundo */
+const PH=[null,null];let PHS=[{op:.5,dx:0,dy:0,sc:1,rot:0,mir:0,on:1},{op:.5,dx:0,dy:0,sc:1,rot:0,mir:0,on:1}];
+function phKey(sd){return 'ph:'+(B?B.name:'')+':'+sd}
+async function phLoad(){PH[0]=PH[1]=null;try{PHS=JSON.parse(localStorage.getItem('bvlab:phs:'+B.name))||PHS.map(()=>({op:.5,dx:0,dy:0,sc:1,rot:0,mir:0,on:1}))}catch(e){}
+ for(const sd of[0,1]){try{const b=await fdb.get(phKey(sd));if(b){const img=await createImageBitmap(b);PH[sd]=img}}catch(e){}}phUI();need=true}
+function phSaveS(){try{localStorage.setItem('bvlab:phs:'+B.name,JSON.stringify(PHS))}catch(e){}need=true;cache=cache}
+function drawPhoto(sd,x0,y0){const img=PH[sd],s=PHS[sd];if(!img||!s.on)return;g2.save();g2.globalAlpha=s.op;g2.beginPath();g2.rect(x0,y0,B.w,B.h);g2.clip();
+ g2.translate(x0+B.w/2+s.dx*B.w,y0+B.h/2+s.dy*B.h);g2.rotate(s.rot*Math.PI/180);const mir=(sd?1:0)^(s.mir?1:0);if(mir)g2.scale(-1,1);
+ const r90=s.rot%180!==0,bw=r90?B.h:B.w,bh=r90?B.w:B.h;const k=Math.max(bw/img.width,bh/img.height)*s.sc;g2.drawImage(img,-img.width*k/2,-img.height*k/2,img.width*k,img.height*k);g2.restore()}
+function phUI(){const sd=+($('phSide')?.value||0),s=PHS[sd];if(!$('phOp'))return;$('phOp').value=s.op;$('phSc').value=s.sc;$('phDx').value=s.dx;$('phDy').value=s.dy;$('phOn').checked=!!s.on;$('phMir').checked=!!s.mir;
+ $('phSt').textContent=PH[sd]?'Foto carregada para o lado '+(sd?'inferior':'superior')+'.':'Nenhuma foto neste lado.';$('phDel').hidden=!PH[sd]}
+/* esquemático PDF */
+let PDF=null,pdfjs=null,pdfPg=1,pdfZ=1.2,pdfHits=[],pdfHi=0,pdfTxt=null,pdfFollow=true;
+async function pdfLib(){if(pdfjs)return pdfjs;const base=window.PDFJS_BASE||'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';pdfjs=await import(base+'pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';return pdfjs}
+async function pdfOpen(buf,save){try{$('pdfSt').textContent='Abrindo PDF…';const L=await pdfLib();PDF=await L.getDocument({data:new Uint8Array(buf).slice()}).promise;pdfTxt=null;pdfPg=1;pdfHits=[];$('pdfWin').hidden=false;$('pdfSt').textContent=`PDF com ${PDF.numPages} páginas.`;
+  if(save&&B){try{await fdb.put('pdf:'+B.name,new Blob([buf]))}catch(e){}}await pdfRender();pdfIndex()}catch(e){console.warn(e);$('pdfSt').textContent='Não consegui abrir esse PDF ('+(e.message||e)+').'}}
+async function pdfIndex(){if(!PDF)return;const d=PDF;const out=[];for(let p=1;p<=d.numPages;p++){const pg=await d.getPage(p);const tc=await pg.getTextContent();out.push(tc.items.map(it=>({s:it.str,t:it.transform,w:it.width,h:it.height})));if(d!==PDF)return}pdfTxt=out;$('pdfSt').textContent=`PDF com ${d.numPages} páginas — pronto para buscar.`}
+async function pdfRender(){if(!PDF)return;const pg=await PDF.getPage(pdfPg);const vp=pg.getViewport({scale:pdfZ*(devicePixelRatio||1)});const c=$('pdfCv');c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/(devicePixelRatio||1))+'px';
+ await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;$('pdfPg').textContent=`${pdfPg}/${PDF.numPages}`;
+ const hl=$('pdfHl');hl.innerHTML='';hl.style.width=c.style.width;hl.style.height=(vp.height/(devicePixelRatio||1))+'px';const k=1/(devicePixelRatio||1);
+ pdfHits.filter(h=>h.p===pdfPg).forEach((h,j)=>{const r=vp.convertToViewportRectangle([h.t[4],h.t[5],h.t[4]+h.w,h.t[5]+Math.max(h.h,6)]);const x=Math.min(r[0],r[2])*k,y=Math.min(r[1],r[3])*k,w=Math.abs(r[2]-r[0])*k,hh=Math.abs(r[3]-r[1])*k;
+  const d=document.createElement('i');d.style.cssText=`left:${x-3}px;top:${y-3}px;width:${w+6}px;height:${hh+6}px`;if(pdfHits.indexOf(h)===pdfHi){d.className='cur';setTimeout(()=>{const sc=$('pdfScroll');sc.scrollTo({left:x-sc.clientWidth/2,top:y-sc.clientHeight/2,behavior:'smooth'})},30)}hl.appendChild(d)})}
+async function pdfFind(s){s=String(s||'').trim();$('pdfQ').value=s;if(!PDF||!s)return;if(!pdfTxt){$('pdfSt').textContent='Lendo o texto do PDF…';let t=0;while(!pdfTxt&&t<200){await new Promise(r=>setTimeout(r,100));t++}if(!pdfTxt)return}
+ const re=new RegExp('(^|[^A-Z0-9_])'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Z0-9_])','i');pdfHits=[];pdfTxt.forEach((items,i)=>items.forEach(it=>{if(re.test(it.s))pdfHits.push({p:i+1,...it})}));
+ pdfHi=0;$('pdfSt').textContent=pdfHits.length?`"${s}": ${pdfHits.length} ocorrência(s) em ${new Set(pdfHits.map(h=>h.p)).size} página(s).`:`"${s}" não aparece no PDF.`;if(pdfHits.length)pdfPg=pdfHits[0].p;$('pdfWin').hidden=false;await pdfRender()}
+function pdfStep(d){if(!pdfHits.length)return;pdfHi=(pdfHi+d+pdfHits.length)%pdfHits.length;pdfPg=pdfHits[pdfHi].p;pdfRender();$('pdfSt').textContent=`Ocorrência ${pdfHi+1} de ${pdfHits.length}`}
+async function pdfLoadSaved(){PDF=null;pdfTxt=null;$('pdfWin').hidden=true;$('pdfSt').textContent='Nenhum esquemático aberto para esta placa.';try{const b=await fdb.get('pdf:'+B.name);if(b){$('pdfWin').hidden=true;await pdfOpen(await b.arrayBuffer(),false);$('pdfWin').hidden=true;$('pdfSt').textContent=`Esquemático salvo (${PDF.numPages} págs). Clique numa peça para achar no PDF.`}}catch(e){}}
+/* ao trocar seleção: atualiza notas e segue no PDF */
+let lastSelK='';const _refresh=refresh;refresh=function(){_refresh();try{const s=B&&selLabel();const k=s?s.t:(selNet>=0?'N'+selNet:'');if(k!==lastSelK){lastSelK=k;renderAnn();ANN.forEach(a=>a._hot=false);if(PDF&&pdfFollow&&k){const nm=s?s.comp:B.nets[selNet];if(!$('pdfWin').hidden||$('p-sc')&&!$('p-sc').hidden)pdfFind(nm)}}}catch(e){}};
+/* ao abrir placa */
+const _lt=loadText;loadText=async function(...a){await _lt(...a);if(!B)return;try{annLoad()}catch(e){}try{renderLists()}catch(e){}MS.forEach((m,k)=>msRun(k));try{phLoad()}catch(e){}try{pdfLoadSaved()}catch(e){}setTimeout(recPush,1200)};
+/* ---------- ligações da interface ---------- */
+$('viewB').onclick=e=>{e.stopPropagation();const p=$('viewPop');p.hidden=!p.hidden;syncView()};
+document.addEventListener('click',e=>{if(!e.target.closest('#viewPop')&&!e.target.closest('#viewB'))$('viewPop').hidden=true});
+$('viewPop').addEventListener('change',e=>{const k=e.target.dataset.vw;if(k)setVW(k,e.target.checked);if(e.target.id==='vwMir')setMir(e.target.checked)});
+$('vwFlip').onclick=flipSide;
+$('annAdd').onclick=()=>{const s=selLabel();const t=$('annIn').value.trim();if(!s||!t)return;const p=probePin>=0?{x:B.P.x[probePin],y:B.P.y[probePin],sd:B.P.side[probePin]}:{x:B.comps[selComp].cx,y:B.comps[selComp].cy,sd:B.comps[selComp].side};
+ const a={comp:s.comp,pin:s.pin,txt:t,t:Date.now(),...p};annResolve(a);ANN.push(a);$('annIn').value='';annSave()};
+$('annIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('annAdd').click()}});
+$('annList').addEventListener('click',e=>{const g=e.target.closest('[data-ag]'),d=e.target.closest('[data-ad]');
+ if(d){ANN.splice(+d.dataset.ad,1);annSave();return}if(g){const a=ANN[+g.dataset.ag];ANN.forEach(x=>x._hot=x===a);if(a.pi>=0){setProbe(a.pi);const n=B.P.net[a.pi];if(n>=0)selectNet(n,false)}else if(a.ci>=0)selectComp(a.ci,false);const p=annPos(a);focusPt(p.x,p.y,p.sd,300)}});
+$('lsSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;LS.k=b.dataset.k;renderLists()};
+$('lsQ').addEventListener('input',()=>{LS.q=$('lsQ').value;renderLists()});
+$('lsBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;probePin=-1;if(b.dataset.c!==undefined)goComp(+b.dataset.c);else selectNet(+b.dataset.n)});
+[0,1,2].forEach(k=>{const i=$('msQ'+k);i.addEventListener('input',()=>{MS[k].q=i.value;msRun(k)})});
+$('msClr').onclick=()=>{MS.forEach((m,k)=>{m.q='';$('msQ'+k).value='';msRun(k)})};
+$('recBox').addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;const id=b.dataset.rec;const m=MINE.find(x=>x.id===id),l=LIB.find(x=>x.id===id);if(m)openBoard(m,true);else if(l)openBoard(l,false);else toast('Essa placa não está mais na biblioteca.')});
+$('phIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!B)return;const sd=+$('phSide').value;try{PH[sd]=await createImageBitmap(f);await fdb.put(phKey(sd),f)}catch(err){$('phSt').textContent='Não consegui abrir essa imagem.';return}PHS[sd]={op:.5,dx:0,dy:0,sc:1,rot:0,mir:0,on:1};phSaveS();phUI()};
+['phOp','phSc','phDx','phDy'].forEach(id=>$(id).addEventListener('input',()=>{const s=PHS[+$('phSide').value];s.op=+$('phOp').value;s.sc=+$('phSc').value;s.dx=+$('phDx').value;s.dy=+$('phDy').value;phSaveS()}));
+$('phOn').onchange=()=>{PHS[+$('phSide').value].on=$('phOn').checked?1:0;phSaveS()};$('phMir').onchange=()=>{PHS[+$('phSide').value].mir=$('phMir').checked?1:0;phSaveS()};
+$('phRot').onclick=()=>{const s=PHS[+$('phSide').value];s.rot=(s.rot+90)%360;phSaveS()};$('phSide').onchange=phUI;
+$('phRst').onclick=()=>{PHS[+$('phSide').value]={...PHS[+$('phSide').value],dx:0,dy:0,sc:1,rot:0,mir:0};phSaveS();phUI()};
+$('phDel').onclick=async()=>{const sd=+$('phSide').value;PH[sd]=null;try{await fdb.del(phKey(sd))}catch(e){}phUI();need=true};
+$('pdfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;pdfOpen(await f.arrayBuffer(),true)};
+$('pdfGo').onclick=()=>pdfFind($('pdfQ').value);$('pdfQ').addEventListener('keydown',e=>{if(e.key==='Enter')pdfFind($('pdfQ').value)});
+$('pdfPrev').onclick=()=>pdfStep(-1);$('pdfNext').onclick=()=>pdfStep(1);
+$('pdfPgL').onclick=()=>{if(PDF&&pdfPg>1){pdfPg--;pdfRender()}};$('pdfPgR').onclick=()=>{if(PDF&&pdfPg<PDF.numPages){pdfPg++;pdfRender()}};
+$('pdfZi').onclick=()=>{pdfZ=Math.min(4,pdfZ*1.25);pdfRender()};$('pdfZo').onclick=()=>{pdfZ=Math.max(.4,pdfZ/1.25);pdfRender()};
+$('pdfX').onclick=()=>$('pdfWin').hidden=true;$('pdfShow').onclick=()=>{if(PDF){$('pdfWin').hidden=false;pdfRender()}else $('pdfIn').click()};
+$('pdfFol').onchange=()=>pdfFollow=$('pdfFol').checked;
+$('pdfDel').onclick=async()=>{if(!B)return;try{await fdb.del('pdf:'+B.name)}catch(e){}PDF=null;pdfTxt=null;$('pdfWin').hidden=true;$('pdfSt').textContent='Esquemático removido desta placa.'};
+/* arrastar a janela do PDF */
+(()=>{const w=$('pdfWin'),h=$('pdfHead');let d=null;h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;d={x:e.clientX,y:e.clientY,l:w.offsetLeft,t:w.offsetTop};h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointermove',e=>{if(!d)return;w.style.left=Math.max(0,d.l+e.clientX-d.x)+'px';w.style.top=Math.max(0,d.t+e.clientY-d.y)+'px'});h.addEventListener('pointerup',()=>d=null)})();
+/* ---------- atalhos de teclado ---------- */
+addEventListener('keydown',e=>{const a=document.activeElement;const t=a&&a.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||(a&&a.isContentEditable))return;if(!$('lib').hidden||!B||mode!=='2d')return;
+ if(e.altKey||e.metaKey)return;const k=e.key;
+ if((e.ctrlKey&&(k==='f'||k==='F'))||(!e.ctrlKey&&k==='/')){e.preventDefault();$('q').focus();$('q').select();return}if(e.ctrlKey)return;
+ const W=cv.clientWidth,H=cv.clientHeight,st=Math.max(40,Math.min(W,H)*.12);
+ const act={' ':flipSide,m:()=>setMir(),M:()=>setMir(),r:()=>$('rotR').click(),R:()=>$('rotR').click(),'.':()=>$('rotR').click(),',':()=>$('rotL').click(),
+  x:centerSel,X:centerSel,'+':()=>zoomAt(W/2,H/2,1.4),'=':()=>zoomAt(W/2,H/2,1.4),'-':()=>zoomAt(W/2,H/2,1/1.4),
+  w:()=>pan(0,st),W:()=>pan(0,st),ArrowUp:()=>pan(0,st),s:()=>pan(0,-st),S:()=>pan(0,-st),ArrowDown:()=>pan(0,-st),a:()=>pan(st,0),A:()=>pan(st,0),ArrowLeft:()=>pan(st,0),d:()=>pan(-st,0),D:()=>pan(-st,0),ArrowRight:()=>pan(-st,0),
+  p:()=>setVW('pins'),P:()=>setVW('pins'),n:()=>setVW('names'),N:()=>setVW('names'),k:()=>setVW('pnames'),K:()=>setVW('pnames'),l:()=>setVW('web'),L:()=>setVW('web'),
+  '?':()=>{$('viewPop').hidden=false;syncView()},'1':()=>openD('sq'),'2':()=>openD('dmm'),'3':()=>openD('ai'),'4':()=>openD('ls'),'5':()=>openD('an'),'6':()=>openD('sc')}[k];
+ if(act){e.preventDefault();act()}});
+function pan(dx,dy){V.ox+=dx;V.oy+=dy;interact()}
+function centerSel(){if(probePin>=0){focusPt(B.P.x[probePin],B.P.y[probePin],B.P.side[probePin],250);return}if(selComp>=0){const c=B.comps[selComp];focusPt(c.cx,c.cy,c.side,Math.max(c.lw,c.lh,120));return}fit2d()}
+for(const [k,ids] of [['ls',['t-ls','p-ls']],['an',['t-an','p-an']],['sc',['t-sc','p-sc']]]){TABS[k]=ids;$(ids[0]).onclick=()=>{openD(k);if(k==='ls')renderLists();if(k==='an')renderAnn();if(k==='sc')phUI()}}
+const _openD=openD;openD=function(k){_openD(k);try{$(TABS[k][0]).scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}};
+syncView();renderRecent();
+
 function loop(){requestAnimationFrame(loop);if(mode==='2d'){hoverTick();if(quick){if(performance.now()-lastI>160){need=true;quick=false}else drawQuick()}if(need&&!quick){draw2d();if(marks.length)ovNeed=true}if(ovNeed)drawOv()}else if(renderer){if(foc){foc.k=Math.min(1,foc.k+.05);const e=1-Math.pow(1-foc.k,3);controls.target.lerpVectors(foc.t0,foc.t1,e);camera.position.lerpVectors(foc.c0,foc.c1,e);if(foc.k>=1)foc=null}controls.update();renderer.render(scene,camera)}}
 loop();updLCD();
 if(typeof renderSt==='function')renderSt();
